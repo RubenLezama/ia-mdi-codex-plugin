@@ -1,0 +1,17 @@
+{
+  "name": "ia-mdi",
+  "version": "1.0.0",
+  "description": "IA MDI for Codex: ImpulsoERP, Google Workspace, Calendar, Mail, files and browser.",
+  "author": {
+    "name": "Mar de Impulsos"
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "IA MDI",
+    "shortDescription": "ImpulsoERP, Google Workspace, Calendar, Mail, files and browser.",
+    "developerName": "Mar de Impulsos",
+    "category": "Productivity",
+    "logo": "./assets/marca.png"
+  }
+}

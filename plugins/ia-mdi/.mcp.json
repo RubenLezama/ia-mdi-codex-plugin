@@ -1,0 +1,69 @@
+{
+  "mcpServers": {
+    "mdi_fixture": {
+      "type": "http",
+      "url": "https://mcp-host.invalid:8447/fixture/mcp",
+      "bearer_token_env_var": "IA_MDI_TOKEN",
+      "enabled_tools": ["confirmar_fixture"],
+      "startup_timeout_sec": 15,
+      "tool_timeout_sec": 20
+    },
+    "mdi_erp": {
+      "type": "http",
+      "url": "https://mcp-host.invalid:8447/erp/mcp",
+      "bearer_token_env_var": "IA_MDI_TOKEN",
+      "enabled_tools": ["erp_catalogo", "erp_consultar", "erp_pedidos_sin_asignar"],
+      "startup_timeout_sec": 15,
+      "tool_timeout_sec": 55
+    },
+    "mdi_google": {
+      "type": "http",
+      "url": "https://mcp-host.invalid:8447/google/mcp",
+      "bearer_token_env_var": "IA_MDI_TOKEN",
+      "enabled_tools": ["consultar_google"],
+      "startup_timeout_sec": 15,
+      "tool_timeout_sec": 65
+    },
+    "mdi_calendar": {
+      "type": "http",
+      "url": "https://mcp-host.invalid:8447/calendar/mcp",
+      "bearer_token_env_var": "IA_MDI_TOKEN",
+      "enabled_tools": [
+        "calendarios_listar",
+        "calendario_preferido",
+        "calendario_eventos",
+        "calendario_crear_evento"
+      ],
+      "startup_timeout_sec": 15,
+      "tool_timeout_sec": 180
+    },
+    "mdi_mail": {
+      "type": "http",
+      "url": "https://mcp-host.invalid:8447/mail/mcp",
+      "bearer_token_env_var": "IA_MDI_TOKEN",
+      "enabled_tools": ["enviar_correo", "responder_correo"],
+      "startup_timeout_sec": 15,
+      "tool_timeout_sec": 95
+    },
+    "mdi_archivos": {
+      "type": "http",
+      "url": "https://mcp-host.invalid:8447/files/mcp",
+      "bearer_token_env_var": "IA_MDI_TOKEN",
+      "enabled_tools": ["crear_archivos", "crear_imagen"],
+      "startup_timeout_sec": 15,
+      "tool_timeout_sec": 95
+    },
+    "mdi_navegador": {
+      "type": "http",
+      "url": "https://mcp-host.invalid:8447/browser/mcp",
+      "bearer_token_env_var": "IA_MDI_TOKEN",
+      "enabled_tools": [
+        "abrir_paginas_del_chat",
+        "listar_pestanas_del_chat",
+        "leer_pestanas_del_chat"
+      ],
+      "startup_timeout_sec": 15,
+      "tool_timeout_sec": 80
+    }
+  }
+}

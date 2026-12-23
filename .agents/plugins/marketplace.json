@@ -1,0 +1,20 @@
+{
+  "name": "mar-de-impulsos",
+  "interface": {
+    "displayName": "Mar de Impulsos"
+  },
+  "plugins": [
+    {
+      "name": "ia-mdi",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ia-mdi"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
