@@ -1,0 +1,81 @@
+{
+  "name": "ia-mdi",
+  "version": "1.0.0",
+  "description": "IA MDI para Gemini CLI: ImpulsoERP, Google Workspace, Calendar, correo, archivos y navegador.",
+  "contextFileName": "GEMINI.md",
+  "settings": [
+    {
+      "name": "IA MDI token",
+      "description": "Token personal emitido por el administrador de IA MDI.",
+      "envVar": "IA_MDI_TOKEN",
+      "sensitive": true
+    }
+  ],
+  "mcpServers": {
+    "mdi_fixture": {
+      "httpUrl": "https://mcp-host.invalid:8447/fixture/mcp",
+      "headers": {
+        "Authorization": "Bearer ${IA_MDI_TOKEN}"
+      },
+      "includeTools": ["confirmar_fixture"],
+      "timeout": 20000
+    },
+    "mdi_erp": {
+      "httpUrl": "https://mcp-host.invalid:8447/erp/mcp",
+      "headers": {
+        "Authorization": "Bearer ${IA_MDI_TOKEN}"
+      },
+      "includeTools": ["erp_catalogo", "erp_consultar", "erp_pedidos_sin_asignar"],
+      "timeout": 55000
+    },
+    "mdi_google": {
+      "httpUrl": "https://mcp-host.invalid:8447/google/mcp",
+      "headers": {
+        "Authorization": "Bearer ${IA_MDI_TOKEN}"
+      },
+      "includeTools": ["consultar_google"],
+      "timeout": 65000
+    },
+    "mdi_calendar": {
+      "httpUrl": "https://mcp-host.invalid:8447/calendar/mcp",
+      "headers": {
+        "Authorization": "Bearer ${IA_MDI_TOKEN}"
+      },
+      "includeTools": [
+        "calendarios_listar",
+        "calendario_preferido",
+        "calendario_eventos",
+        "calendario_crear_evento"
+      ],
+      "timeout": 180000
+    },
+    "mdi_mail": {
+      "httpUrl": "https://mcp-host.invalid:8447/mail/mcp",
+      "headers": {
+        "Authorization": "Bearer ${IA_MDI_TOKEN}"
+      },
+      "includeTools": ["enviar_correo", "responder_correo"],
+      "timeout": 95000
+    },
+    "mdi_archivos": {
+      "httpUrl": "https://mcp-host.invalid:8447/files/mcp",
+      "headers": {
+        "Authorization": "Bearer ${IA_MDI_TOKEN}"
+      },
+      "includeTools": ["crear_archivos", "crear_imagen"],
+      "timeout": 95000
+    },
+    "mdi_navegador": {
+      "httpUrl": "https://mcp-host.invalid:8447/browser/mcp",
+      "headers": {
+        "Authorization": "Bearer ${IA_MDI_TOKEN}"
+      },
+      "includeTools": [
+        "abrir_paginas_del_chat",
+        "listar_pestanas_del_chat",
+        "leer_pestanas_del_chat"
+      ],
+      "timeout": 80000
+    }
+  }
+}

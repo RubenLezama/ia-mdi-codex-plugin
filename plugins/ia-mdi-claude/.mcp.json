@@ -1,0 +1,60 @@
+{
+  "mcpServers": {
+    "mdi_fixture": {
+      "type": "http",
+      "url": "https://mcp-host.invalid:8447/fixture/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.api_token}"
+      },
+      "timeout": 20000
+    },
+    "mdi_erp": {
+      "type": "http",
+      "url": "https://mcp-host.invalid:8447/erp/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.api_token}"
+      },
+      "timeout": 55000
+    },
+    "mdi_google": {
+      "type": "http",
+      "url": "https://mcp-host.invalid:8447/google/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.api_token}"
+      },
+      "timeout": 65000
+    },
+    "mdi_calendar": {
+      "type": "http",
+      "url": "https://mcp-host.invalid:8447/calendar/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.api_token}"
+      },
+      "timeout": 180000
+    },
+    "mdi_mail": {
+      "type": "http",
+      "url": "https://mcp-host.invalid:8447/mail/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.api_token}"
+      },
+      "timeout": 95000
+    },
+    "mdi_archivos": {
+      "type": "http",
+      "url": "https://mcp-host.invalid:8447/files/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.api_token}"
+      },
+      "timeout": 95000
+    },
+    "mdi_navegador": {
+      "type": "http",
+      "url": "https://mcp-host.invalid:8447/browser/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.api_token}"
+      },
+      "timeout": 80000
+    }
+  }
+}

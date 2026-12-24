@@ -1,0 +1,16 @@
+{
+  "name": "mar-de-impulsos",
+  "owner": {
+    "name": "Mar de Impulsos"
+  },
+  "description": "Plugins de Mar de Impulsos para IA MDI",
+  "plugins": [
+    {
+      "name": "ia-mdi",
+      "source": "./plugins/ia-mdi-claude",
+      "description": "IA MDI para Claude Code: ImpulsoERP, Google Workspace, Calendar, correo, archivos y navegador.",
+      "category": "Productivity",
+      "tags": ["ia-mdi", "erp", "google-workspace", "calendar", "mail"]
+    }
+  ]
+}

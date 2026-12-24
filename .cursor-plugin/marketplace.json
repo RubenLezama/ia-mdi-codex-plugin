@@ -1,0 +1,18 @@
+{
+  "name": "mar-de-impulsos",
+  "owner": {
+    "name": "Mar de Impulsos"
+  },
+  "metadata": {
+    "description": "Plugins de Mar de Impulsos para IA MDI"
+  },
+  "plugins": [
+    {
+      "name": "ia-mdi",
+      "source": "./plugins/ia-mdi-grok",
+      "description": "IA MDI para Grok Build: ImpulsoERP, Google Workspace, Calendar, correo, archivos y navegador.",
+      "category": "Productivity",
+      "tags": ["ia-mdi", "erp", "google-workspace", "calendar", "mail"]
+    }
+  ]
+}

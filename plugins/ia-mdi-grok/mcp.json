@@ -1,0 +1,46 @@
+{
+  "mcpServers": {
+    "mdi_fixture": {
+      "url": "https://mcp-host.invalid:8447/fixture/mcp",
+      "headers": {
+        "Authorization": "Bearer ${IA_MDI_TOKEN}"
+      }
+    },
+    "mdi_erp": {
+      "url": "https://mcp-host.invalid:8447/erp/mcp",
+      "headers": {
+        "Authorization": "Bearer ${IA_MDI_TOKEN}"
+      }
+    },
+    "mdi_google": {
+      "url": "https://mcp-host.invalid:8447/google/mcp",
+      "headers": {
+        "Authorization": "Bearer ${IA_MDI_TOKEN}"
+      }
+    },
+    "mdi_calendar": {
+      "url": "https://mcp-host.invalid:8447/calendar/mcp",
+      "headers": {
+        "Authorization": "Bearer ${IA_MDI_TOKEN}"
+      }
+    },
+    "mdi_mail": {
+      "url": "https://mcp-host.invalid:8447/mail/mcp",
+      "headers": {
+        "Authorization": "Bearer ${IA_MDI_TOKEN}"
+      }
+    },
+    "mdi_archivos": {
+      "url": "https://mcp-host.invalid:8447/files/mcp",
+      "headers": {
+        "Authorization": "Bearer ${IA_MDI_TOKEN}"
+      }
+    },
+    "mdi_navegador": {
+      "url": "https://mcp-host.invalid:8447/browser/mcp",
+      "headers": {
+        "Authorization": "Bearer ${IA_MDI_TOKEN}"
+      }
+    }
+  }
+}

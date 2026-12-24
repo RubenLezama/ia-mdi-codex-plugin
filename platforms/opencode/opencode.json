@@ -1,0 +1,77 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "mdi_fixture": {
+        "type": "remote",
+        "url": "https://mcp-host.invalid:8447/fixture/mcp",
+        "oauth": false,
+        "protocol": "legacy",
+        "codemode": false,
+        "headers": {
+          "Authorization": "Bearer {env:IA_MDI_TOKEN}"
+        }
+      },
+      "mdi_erp": {
+        "type": "remote",
+        "url": "https://mcp-host.invalid:8447/erp/mcp",
+        "oauth": false,
+        "protocol": "legacy",
+        "codemode": false,
+        "headers": {
+          "Authorization": "Bearer {env:IA_MDI_TOKEN}"
+        }
+      },
+      "mdi_google": {
+        "type": "remote",
+        "url": "https://mcp-host.invalid:8447/google/mcp",
+        "oauth": false,
+        "protocol": "legacy",
+        "codemode": false,
+        "headers": {
+          "Authorization": "Bearer {env:IA_MDI_TOKEN}"
+        }
+      },
+      "mdi_calendar": {
+        "type": "remote",
+        "url": "https://mcp-host.invalid:8447/calendar/mcp",
+        "oauth": false,
+        "protocol": "legacy",
+        "codemode": false,
+        "headers": {
+          "Authorization": "Bearer {env:IA_MDI_TOKEN}"
+        }
+      },
+      "mdi_mail": {
+        "type": "remote",
+        "url": "https://mcp-host.invalid:8447/mail/mcp",
+        "oauth": false,
+        "protocol": "legacy",
+        "codemode": false,
+        "headers": {
+          "Authorization": "Bearer {env:IA_MDI_TOKEN}"
+        }
+      },
+      "mdi_archivos": {
+        "type": "remote",
+        "url": "https://mcp-host.invalid:8447/files/mcp",
+        "oauth": false,
+        "protocol": "legacy",
+        "codemode": false,
+        "headers": {
+          "Authorization": "Bearer {env:IA_MDI_TOKEN}"
+        }
+      },
+      "mdi_navegador": {
+        "type": "remote",
+        "url": "https://mcp-host.invalid:8447/browser/mcp",
+        "oauth": false,
+        "protocol": "legacy",
+        "codemode": false,
+        "headers": {
+          "Authorization": "Bearer {env:IA_MDI_TOKEN}"
+        }
+      }
+    }
+  }
+}

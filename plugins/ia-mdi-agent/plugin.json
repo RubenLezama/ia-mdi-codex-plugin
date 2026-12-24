@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ia-mdi",
+  "version": "1.0.0",
+  "description": "Skills de IA MDI para Qwen Code, Perplexity Computer y GitHub Copilot.",
+  "author": {
+    "name": "Mar de Impulsos"
+  },
+  "repository": "https://github.com/RubenLezama/ia-mdi-codex-plugin",
+  "keywords": ["ia-mdi", "erp", "google-workspace", "calendar", "mail"]
+}

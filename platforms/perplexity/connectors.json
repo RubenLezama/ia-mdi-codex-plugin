@@ -1,0 +1,62 @@
+{
+  "connectors": [
+    {
+      "name": "IA MDI Fixture",
+      "url": "https://mcp-host.invalid:8447/fixture/mcp",
+      "transport": "streamable-http",
+      "auth": "api-key",
+      "tools": ["confirmar_fixture"]
+    },
+    {
+      "name": "IA MDI ERP",
+      "url": "https://mcp-host.invalid:8447/erp/mcp",
+      "transport": "streamable-http",
+      "auth": "api-key",
+      "tools": ["erp_catalogo", "erp_consultar", "erp_pedidos_sin_asignar"]
+    },
+    {
+      "name": "IA MDI Google",
+      "url": "https://mcp-host.invalid:8447/google/mcp",
+      "transport": "streamable-http",
+      "auth": "api-key",
+      "tools": ["consultar_google"]
+    },
+    {
+      "name": "IA MDI Calendar",
+      "url": "https://mcp-host.invalid:8447/calendar/mcp",
+      "transport": "streamable-http",
+      "auth": "api-key",
+      "tools": [
+        "calendarios_listar",
+        "calendario_preferido",
+        "calendario_eventos",
+        "calendario_crear_evento"
+      ]
+    },
+    {
+      "name": "IA MDI Mail",
+      "url": "https://mcp-host.invalid:8447/mail/mcp",
+      "transport": "streamable-http",
+      "auth": "api-key",
+      "tools": ["enviar_correo", "responder_correo"]
+    },
+    {
+      "name": "IA MDI Archivos",
+      "url": "https://mcp-host.invalid:8447/files/mcp",
+      "transport": "streamable-http",
+      "auth": "api-key",
+      "tools": ["crear_archivos", "crear_imagen"]
+    },
+    {
+      "name": "IA MDI Navegador",
+      "url": "https://mcp-host.invalid:8447/browser/mcp",
+      "transport": "streamable-http",
+      "auth": "api-key",
+      "tools": [
+        "abrir_paginas_del_chat",
+        "listar_pestanas_del_chat",
+        "leer_pestanas_del_chat"
+      ]
+    }
+  ]
+}

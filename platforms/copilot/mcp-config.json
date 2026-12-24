@@ -1,0 +1,69 @@
+{
+  "mcpServers": {
+    "mdi_fixture": {
+      "type": "http",
+      "url": "https://mcp-host.invalid:8447/fixture/mcp",
+      "headers": {
+        "Authorization": "Bearer ${IA_MDI_TOKEN}"
+      },
+      "tools": ["confirmar_fixture"]
+    },
+    "mdi_erp": {
+      "type": "http",
+      "url": "https://mcp-host.invalid:8447/erp/mcp",
+      "headers": {
+        "Authorization": "Bearer ${IA_MDI_TOKEN}"
+      },
+      "tools": ["erp_catalogo", "erp_consultar", "erp_pedidos_sin_asignar"]
+    },
+    "mdi_google": {
+      "type": "http",
+      "url": "https://mcp-host.invalid:8447/google/mcp",
+      "headers": {
+        "Authorization": "Bearer ${IA_MDI_TOKEN}"
+      },
+      "tools": ["consultar_google"]
+    },
+    "mdi_calendar": {
+      "type": "http",
+      "url": "https://mcp-host.invalid:8447/calendar/mcp",
+      "headers": {
+        "Authorization": "Bearer ${IA_MDI_TOKEN}"
+      },
+      "tools": [
+        "calendarios_listar",
+        "calendario_preferido",
+        "calendario_eventos",
+        "calendario_crear_evento"
+      ]
+    },
+    "mdi_mail": {
+      "type": "http",
+      "url": "https://mcp-host.invalid:8447/mail/mcp",
+      "headers": {
+        "Authorization": "Bearer ${IA_MDI_TOKEN}"
+      },
+      "tools": ["enviar_correo", "responder_correo"]
+    },
+    "mdi_archivos": {
+      "type": "http",
+      "url": "https://mcp-host.invalid:8447/files/mcp",
+      "headers": {
+        "Authorization": "Bearer ${IA_MDI_TOKEN}"
+      },
+      "tools": ["crear_archivos", "crear_imagen"]
+    },
+    "mdi_navegador": {
+      "type": "http",
+      "url": "https://mcp-host.invalid:8447/browser/mcp",
+      "headers": {
+        "Authorization": "Bearer ${IA_MDI_TOKEN}"
+      },
+      "tools": [
+        "abrir_paginas_del_chat",
+        "listar_pestanas_del_chat",
+        "leer_pestanas_del_chat"
+      ]
+    }
+  }
+}

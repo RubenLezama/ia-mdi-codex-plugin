@@ -1,0 +1,20 @@
+{
+  "name": "ia-mdi",
+  "displayName": "IA MDI",
+  "version": "1.0.0",
+  "description": "IA MDI para Claude Code: ImpulsoERP, Google Workspace, Calendar, correo, archivos y navegador.",
+  "author": {
+    "name": "Mar de Impulsos"
+  },
+  "repository": "https://github.com/RubenLezama/ia-mdi-codex-plugin",
+  "keywords": ["ia-mdi", "erp", "google-workspace", "calendar", "mail"],
+  "userConfig": {
+    "api_token": {
+      "type": "string",
+      "title": "IA MDI token",
+      "description": "Token personal emitido por el administrador de IA MDI.",
+      "sensitive": true,
+      "required": true
+    }
+  }
+}

@@ -1,131 +1,145 @@
-# IA MDI · Codex plugin
+# IA MDI · Plugins multi-plataforma
 
-Universal Codex app plugin for Mar de Impulsos. It connects the user's normal Codex app to the company IA MDI MCP services over HTTPS through Tailscale:
+Plugins y conectores de Mar de Impulsos para clientes de IA locales. Conectan el cliente del usuario a los servicios MCP remotos de IA MDI por HTTPS a través de Tailscale:
 
-- ImpulsoERP (read-only)
-- Google Workspace (Drive, Gmail, Manual Maestro; read-only)
-- Google Calendar (read/write with explicit confirmation and idempotency)
-- Authorized mail send/reply (with explicit confirmation and idempotency)
-- Downloadable files and images
-- Read-only browser for public HTTPS pages requested by the user
-- Installation verification fixture
+- ImpulsoERP (solo lectura)
+- Google Workspace (Drive, Gmail, Manual Maestro; solo lectura)
+- Google Calendar (lectura/escritura con confirmación explícita e idempotencia)
+- Envío y respuesta de correo autorizados (con confirmación explícita e idempotencia)
+- Archivos descargables e imágenes
+- Navegador de solo lectura para páginas HTTPS públicas pedidas por el usuario
+- Fixture de verificación de instalación
 
-The plugin contains only manifests, skills and remote MCP declarations. It has no executables, no local scripts, no OS-specific paths and no bundled credentials. It works the same on Windows, macOS and Linux with any Codex app installation.
+Los paquetes contienen manifiestos, skills y configuración MCP remota. No incluyen ejecutables, rutas específicas de sistema operativo ni credenciales.
 
-## Requirements
+## Requisitos
 
-1. Codex app installed.
-2. Tailscale installed, connected and logged into the company tailnet, so `mcp-host.invalid` is reachable.
-3. A personal `IA_MDI_TOKEN` issued by the administrator.
-4. Access to this private repository (GitHub collaborator access or a local checkout supplied by the administrator).
+1. Cliente compatible instalado (Codex/ChatGPT desktop, Claude Code, Gemini CLI, Kimi Code CLI, Qwen Code, GitHub Copilot local, Grok Build u OpenCode).
+2. Tailscale instalado, conectado e iniciado sesión en el tailnet de la empresa para alcanzar `mcp-host.invalid`.
+3. Un `IA_MDI_TOKEN` personal emitido por el administrador.
+4. Acceso al repositorio privado `RubenLezama/ia-mdi-codex-plugin` o un checkout local.
 
-## Install
+## Matriz de plataformas
 
-### Codex app UI
+| Plataforma | Paquete / configuración | MCP local con Tailscale | Instrucciones |
+| --- | --- | --- | --- |
+| Codex / ChatGPT desktop | `plugins/ia-mdi` + `.agents/plugins/marketplace.json` | Sí | [README](README.md#codex--chatgpt-desktop) |
+| ChatGPT web | Marketplace Codex importado por admin | Limitado: skills sí; MCP requiere túnel público/OAuth | [platforms/chatgpt](platforms/chatgpt/README.md) |
+| Claude Code | `plugins/ia-mdi-claude` + `.claude-plugin/marketplace.json` | Sí | [platforms/claude](platforms/claude/README.md) |
+| claude.ai / Claude Desktop | `plugins/ia-mdi-claude` como ZIP | Limitado: skills sí; MCP requiere endpoint público/OAuth | [platforms/claude](platforms/claude/README.md) |
+| Gemini CLI | `plugins/ia-mdi-gemini` | Sí | [platforms/gemini](platforms/gemini/README.md) |
+| Kimi Code CLI | `plugins/ia-mdi-kimi` | Sí | [platforms/kimi](platforms/kimi/README.md) |
+| Qwen Code | `plugins/ia-mdi-agent` + `platforms/qwen/settings.example.json` | Sí | [platforms/qwen](platforms/qwen/README.md) |
+| GitHub Copilot (VS Code / Copilot CLI) | `plugins/ia-mdi-agent` + `platforms/copilot/mcp-config.json` | Sí | [platforms/copilot](platforms/copilot/README.md) |
+| Grok Build (Agents Window / TUI) | `plugins/ia-mdi-grok` + `platforms/grok/config.toml` | Sí | [platforms/grok](platforms/grok/README.md) |
+| Perplexity Computer | `plugins/ia-mdi-agent` + `platforms/perplexity/connectors.json` | Limitado: requiere endpoint público/túnel | [platforms/perplexity](platforms/perplexity/README.md) |
+| OpenCode | `platforms/opencode/opencode.json` + skills | Sí | [platforms/opencode](platforms/opencode/README.md) |
 
-Add the marketplace from `RubenLezama/ia-mdi-codex-plugin` (or from a local clone path), then install and enable the plugin `ia-mdi` from the `mar-de-impulsos` marketplace.
+> Importante: los clientes locales (CLI, IDE, desktop) se ejecutan en el equipo conectado a Tailscale y alcanzan `mcp-host.invalid`. Los conectores MCP de apps web/cloud (ChatGPT web, claude.ai, Perplexity Computer, Grok web/API) se ejecutan desde la nube del proveedor y **no alcanzan hosts privados de Tailscale** sin un túnel público o Secure MCP Tunnel. Además, algunos conectores cloud no admiten API key fija (`IA_MDI_TOKEN`).
 
-### Codex CLI (same commands on Windows, macOS and Linux)
+## Codex / ChatGPT desktop
 
 ```bash
-codex plugin marketplace add RubenLezama/ia-mdi-codex-plugin --ref main
+codex plugin marketplace add $HOME/ia-mdi-codex-plugin
 codex plugin add ia-mdi@mar-de-impulsos
 ```
 
-If you already have a local checkout:
+En la app ChatGPT desktop / Codex: **Plugins** → instalar `IA MDI` desde el marketplace local o desde GitHub (`RubenLezama/ia-mdi-codex-plugin`).
 
-```bash
-codex plugin marketplace add /path/to/ia-mdi-codex-plugin
-codex plugin add ia-mdi@mar-de-impulsos
-```
+El plugin lee el token de `IA_MDI_TOKEN` en el entorno del proceso. Para ChatGPT desktop/Codex hay que reiniciar la app después de configurar la variable.
 
-The private repository needs an authenticated GitHub session for your account, or use a local checkout. Never commit tokens or personal configuration.
+## Configurar el token personal
 
-## Configure the personal token
-
-The plugin reads the bearer token from the environment variable `IA_MDI_TOKEN`. The token identifies the user on the server; it is not shared between users.
+El token identifica al usuario en el servidor; no se comparte entre usuarios.
 
 ### Windows
-
-Open PowerShell and run:
 
 ```powershell
 setx IA_MDI_TOKEN "your-personal-token"
 ```
 
-Fully quit Codex app (including the system tray icon) and start it again. `setx` applies to new processes, so an already-open app will not see the variable.
-
-You can also set it from **System Properties → Environment Variables → User variables → New** with name `IA_MDI_TOKEN`.
+Cerrar por completo Codex/ChatGPT desktop (incluido el icono de bandeja) y volver a abrirlo.
 
 ### macOS
-
-For a GUI app launched from Finder, export the variable into the GUI session and restart the app:
 
 ```bash
 launchctl setenv IA_MDI_TOKEN "your-personal-token"
 ```
 
-You can also add `export IA_MDI_TOKEN="your-personal-token"` to your shell profile if you launch Codex from a terminal.
+También se puede añadir `export IA_MDI_TOKEN="your-personal-token"` al perfil de shell si se arranca desde terminal.
 
 ### Linux
-
-Add the export to your desktop session or shell profile:
 
 ```bash
 export IA_MDI_TOKEN="your-personal-token"
 ```
 
-Then log out/in (or restart Codex app from a shell that has the variable). Do not paste tokens into chats, repositories or scripts committed to Git.
+Añadirlo al perfil de shell o a la sesión de escritorio; después reiniciar el cliente. No pegar tokens en chats, repositorios ni scripts commiteados.
 
-## Verify
+## Verificar
 
-1. Open Codex app and confirm that the plugin `IA MDI` is enabled.
-2. Ask Codex to use the `comprobar-ia-mdi` skill, or run:
-   `Llama a confirmar_fixture de mdi_fixture con valor sentinela-mdi y muéstrame el comprobante.`
-3. The expected result is a receipt such as `MDI21-receipt` (the MCP server host receipt).
-4. Then try read-only checks:
-   - `consultar_google` with `accion: "drive_listar"` (Drive listing).
-   - `erp_catalogo` (ERP catalog; requires the ImpulsoERP API to be responsive).
-   - `calendarios_listar` (Calendar listing).
-
-If the plugin reports `unauthorized`, check that Tailscale is connected, `IA_MDI_TOKEN` contains the personal token and Codex app was restarted after setting it.
-
-## Permissions and safety
-
-- ERP and Google Workspace MCP servers are read-only.
-- Mail send/reply and Calendar event creation require an explicit user request and confirmation. The server applies idempotency keys (`clave_envio` / `clave_operacion`) and per-profile allowed destinations/calendars.
-- File and browser ownership uses the user's existing IA MDI account ID, so files and browser state stay isolated per user.
-- Image generation is subject to the account permission configured on the files service.
-- The plugin never contains credentials. Personal tokens are stored only on the server (hashed) and in the user's local environment.
-
-## Remote endpoints
-
-All endpoints are HTTPS on the private Tailscale host `mcp-host.invalid:8447` and require the personal bearer token:
-
-| MCP server | Endpoint | Capability |
-| --- | --- | --- |
-| `mdi_fixture` | `/fixture/mcp` | Connectivity receipt |
-| `mdi_erp` | `/erp/mcp` | ImpulsoERP read-only API |
-| `mdi_google` | `/google/mcp` | Drive, Gmail, Manual Maestro read-only |
-| `mdi_calendar` | `/calendar/mcp` | Calendar read/write |
-| `mdi_mail` | `/mail/mcp` | Authorized send/reply |
-| `mdi_archivos` | `/files/mcp` | File/image generation |
-| `mdi_navegador` | `/browser/mcp` | Read-only chat browser |
-
-The server maps each token hash to the user's Linux profile and IA MDI account ID (`perfil1`, `perfil2`, `perfil3`). Token hashes are kept in `/etc/ia-mdi-codex-pilot/mcp-users.json` on `MCP host`; plaintext tokens are kept only in root-owned `/root/ia-mdi-codex-tokens.txt`.
-
-## Repository layout
+1. Abrir el cliente y confirmar que `IA MDI` está activo.
+2. Pedir:
 
 ```text
-.agents/plugins/marketplace.json      Codex marketplace `mar-de-impulsos`
-plugins/ia-mdi/
-  .codex-plugin/plugin.json           Plugin manifest
-  .mcp.json                           Remote HTTP MCP server declarations
-  assets/marca.png                    Plugin logo
-  skills/ia-mdi/SKILL.md              General rules and server guide
-  skills/comprobar-ia-mdi/SKILL.md    Installation check
-  skills/impulsoerp/SKILL.md          ERP workflow
-  skills/google-workspace/SKILL.md    Google workflow
-  skills/calendario-correo/SKILL.md   Calendar and mail workflow
-  skills/archivos-navegador/SKILL.md  Files, images and browser workflow
+Llama a confirmar_fixture de mdi_fixture con valor sentinela-mdi y muéstrame el comprobante.
 ```
+
+3. Resultado esperado: comprobante como `MDI21-receipt` (recibo del host MCP).
+4. Pruebas de solo lectura:
+   - `consultar_google` con `accion: "drive_listar"`.
+   - `erp_catalogo`.
+   - `calendarios_listar`.
+5. O invocar la skill `comprobar-ia-mdi`.
+
+Si devuelve `unauthorized`, comprobar Tailscale, `IA_MDI_TOKEN` y reinicio del cliente.
+
+## Permisos y seguridad
+
+- ERP y Google Workspace son solo lectura.
+- Enviar/responder correo y crear eventos de Calendar requieren petición explícita y confirmación del usuario. El servidor aplica claves de idempotencia (`clave_envio` / `clave_operacion`) y destinos/calendarios permitidos por perfil.
+- Archivos y navegador usan el ID de cuenta IA MDI del usuario; el estado queda aislado por usuario.
+- La generación de imágenes depende del permiso configurado en el servicio de archivos.
+- Los plugins nunca contienen credenciales. Los tokens personales se guardan solo en el servidor (hasheados) y en el entorno/config local del usuario.
+
+## Endpoints remotos
+
+Todos los endpoints son HTTPS en el host privado de Tailscale `mcp-host.invalid:8447` y requieren el token personal como Bearer:
+
+| Servidor MCP | Endpoint | Capacidad |
+| --- | --- | --- |
+| `mdi_fixture` | `/fixture/mcp` | Recibo de conectividad |
+| `mdi_erp` | `/erp/mcp` | API ImpulsoERP solo lectura |
+| `mdi_google` | `/google/mcp` | Drive, Gmail, Manual Maestro solo lectura |
+| `mdi_calendar` | `/calendar/mcp` | Calendar lectura/escritura |
+| `mdi_mail` | `/mail/mcp` | Envío/respuesta autorizados |
+| `mdi_archivos` | `/files/mcp` | Generación de archivos/imágenes |
+| `mdi_navegador` | `/browser/mcp` | Navegador de solo lectura |
+
+El servidor mapea el hash de cada token al perfil Linux y cuenta IA MDI del usuario (`perfil1`, `perfil2`, `perfil3`). Los hashes están en `/etc/ia-mdi-codex-pilot/mcp-users.json` en `MCP host`; los tokens en claro solo en `/root/ia-mdi-codex-tokens.txt` propiedad de root.
+
+## Estructura del repositorio
+
+```text
+.agents/plugins/marketplace.json        Marketplace Codex / ChatGPT
+.claude-plugin/marketplace.json         Marketplace Claude / Grok TUI / VS Code
+.cursor-plugin/marketplace.json         Marketplace Grok Build
+plugins/ia-mdi/                         Plugin Codex (compatibilidad ChatGPT desktop)
+plugins/ia-mdi-claude/                  Plugin Claude Code (userConfig api_token)
+plugins/ia-mdi-gemini/                  Extensión Gemini CLI (settings IA_MDI_TOKEN)
+plugins/ia-mdi-kimi/                    Plugin Kimi Code CLI (bearerTokenEnvVar)
+plugins/ia-mdi-grok/                    Plugin Grok Build (variables + mcp.json)
+plugins/ia-mdi-agent/                   Agent Plugins 1.0 (skills para Qwen/Copilot/Perplexity)
+platforms/chatgpt/README.md             Guía ChatGPT
+platforms/claude/README.md              Guía Claude
+platforms/gemini/README.md              Guía Gemini CLI
+platforms/kimi/README.md                Guía Kimi Code CLI
+platforms/qwen/README.md                Guía Qwen Code + settings.example.json
+platforms/copilot/README.md             Guía GitHub Copilot + mcp-config.json
+platforms/grok/README.md                Guía Grok Build + config.toml
+platforms/perplexity/README.md          Guía Perplexity + connectors.json
+platforms/opencode/README.md            Guía OpenCode + opencode.json
+scripts/sync_plugin_skills.py           Sincroniza skills/assets desde plugins/ia-mdi
+```
+
+Las skills canónicas están en `plugins/ia-mdi/skills`. Tras editarlas, ejecutar `python3 scripts/sync_plugin_skills.py` para actualizar los paquetes de plataforma.

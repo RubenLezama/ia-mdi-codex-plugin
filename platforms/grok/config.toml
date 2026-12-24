@@ -1,0 +1,30 @@
+# Configuración para Grok Build Terminal UI (~/.grok/config.toml).
+# Requiere IA_MDI_TOKEN en el entorno.
+
+[mcp_servers.mdi_fixture]
+url = "https://mcp-host.invalid:8447/fixture/mcp"
+headers = { Authorization = "Bearer ${IA_MDI_TOKEN}" }
+
+[mcp_servers.mdi_erp]
+url = "https://mcp-host.invalid:8447/erp/mcp"
+headers = { Authorization = "Bearer ${IA_MDI_TOKEN}" }
+
+[mcp_servers.mdi_google]
+url = "https://mcp-host.invalid:8447/google/mcp"
+headers = { Authorization = "Bearer ${IA_MDI_TOKEN}" }
+
+[mcp_servers.mdi_calendar]
+url = "https://mcp-host.invalid:8447/calendar/mcp"
+headers = { Authorization = "Bearer ${IA_MDI_TOKEN}" }
+
+[mcp_servers.mdi_mail]
+url = "https://mcp-host.invalid:8447/mail/mcp"
+headers = { Authorization = "Bearer ${IA_MDI_TOKEN}" }
+
+[mcp_servers.mdi_archivos]
+url = "https://mcp-host.invalid:8447/files/mcp"
+headers = { Authorization = "Bearer ${IA_MDI_TOKEN}" }
+
+[mcp_servers.mdi_navegador]
+url = "https://mcp-host.invalid:8447/browser/mcp"
+headers = { Authorization = "Bearer ${IA_MDI_TOKEN}" }
