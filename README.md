@@ -211,7 +211,7 @@ scripts/install-codex.ps1               Friendly Codex installer (Windows; suppo
 scripts/ia-mdi-token-admin.py           Admin CLI helper (issue/list/revoke; deployed on MCP host as ia-mdi-issue-token)
 server/mcp_http.py                      MCP host MCP HTTP bridge (+ /admin proxy to the token admin service)
 server/mcp_token_admin.py               MCP host token admin HTTP service (profiles/tokens/issue/revoke)
-.github/workflows/release.yml           Builds release assets (installers + plugin ZIP + SHA256SUMS)
+scripts/build-release-assets.sh         Builds release assets (installers + plugin ZIP + SHA256SUMS)
 ```
 
 Las skills canónicas están en `plugins/ia-mdi/skills`. Tras editarlas, ejecutar `python3 scripts/sync_plugin_skills.py` para actualizar los paquetes de plataforma.
