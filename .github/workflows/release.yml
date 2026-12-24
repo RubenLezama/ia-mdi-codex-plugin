@@ -1,36 +1,8 @@
 name: Release assets
-
-"on":
-  release:
-    types:
-      - published
+on:
   workflow_dispatch:
-
-permissions:
-  contents: write
-
 jobs:
   bundle:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Build installer and plugin bundle
-        run: |
-          set -euo pipefail
-          mkdir -p dist
-          cp scripts/install-codex.sh dist/install-codex.sh
-          cp scripts/install-codex.ps1 dist/install-codex.ps1
-          chmod +x dist/install-codex.sh
-          REF="$(printf '%s' "${GITHUB_REF_NAME:-manual}" | tr -cd 'A-Za-z0-9._-')"
-          zip -qr "dist/ia-mdi-codex-plugin-${REF}.zip" . -x ".git/*" ".github/*" "dist/*"
-          cd dist
-          sha256sum install-codex.sh install-codex.ps1 "ia-mdi-codex-plugin-${REF}.zip" > SHA256SUMS
-          ls -lh
-
-      - name: Attach files to GitHub release
-        if: github.event_name == 'release'
-        uses: softprops/action-gh-release@v2
-        with:
-          files: dist/*
+      - run: echo hi
