@@ -5,3 +5,5 @@ Thumbs.db
 .env.*
 tokens*
 *.token
+__pycache__/
+*.pyc

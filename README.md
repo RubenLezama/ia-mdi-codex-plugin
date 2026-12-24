@@ -39,6 +39,48 @@ Los paquetes contienen manifiestos, skills y configuración MCP remota. No inclu
 
 ## Codex / ChatGPT desktop
 
+### Instalación amigable para usuarios
+
+El administrador emite un token personal (no hace falta que el usuario entre por SSH al servidor):
+
+```bash
+internal admin CLI
+```
+
+El comando imprime un token nuevo una sola vez; el admin lo envía por un canal privado (WhatsApp, email interno, 1Password...). El usuario nunca entra al servidor.
+
+El usuario clona el repo (necesita acceso GitHub) y ejecuta el instalador:
+
+```bash
+git clone https://github.com/RubenLezama/ia-mdi-codex-plugin.git
+cd ia-mdi-codex-plugin
+bash scripts/install-codex.sh
+```
+
+En Windows PowerShell:
+
+```powershell
+git clone https://github.com/RubenLezama/ia-mdi-codex-plugin.git
+cd ia-mdi-codex-plugin
+powershell -ExecutionPolicy Bypass -File scripts\install-codex.ps1
+```
+
+El instalador:
+
+1. Añade el marketplace e instala `ia-mdi@mar-de-impulsos`.
+2. Pide el token sin mostrarlo en pantalla.
+3. Lo valida contra `mdi_fixture` antes de guardarlo.
+4. Guarda el token localmente con permisos `600` y configura `IA_MDI_TOKEN` para escritorio/shell.
+5. Indica reiniciar la app ChatGPT/Codex.
+
+Después solo hay que pedir en Codex:
+
+```text
+Llama a confirmar_fixture de mdi_fixture con valor sentinela-mdi y muéstrame el comprobante.
+```
+
+### Instalación manual (alternativa)
+
 ```bash
 codex plugin marketplace add $HOME/ia-mdi-codex-plugin
 codex plugin add ia-mdi@mar-de-impulsos
@@ -140,6 +182,9 @@ platforms/grok/README.md                Guía Grok Build + config.toml
 platforms/perplexity/README.md          Guía Perplexity + connectors.json
 platforms/opencode/README.md            Guía OpenCode + opencode.json
 scripts/sync_plugin_skills.py           Sincroniza skills/assets desde plugins/ia-mdi
+scripts/install-codex.sh                Instalador amigable Codex (Linux/macOS)
+scripts/install-codex.ps1               Instalador amigable Codex (Windows)
+scripts/ia-mdi-token-admin.py           Helper admin de tokens (issue/list/revoke; copia en MCP host como ia-mdi-issue-token)
 ```
 
 Las skills canónicas están en `plugins/ia-mdi/skills`. Tras editarlas, ejecutar `python3 scripts/sync_plugin_skills.py` para actualizar los paquetes de plataforma.

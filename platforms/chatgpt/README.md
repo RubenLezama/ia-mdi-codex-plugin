@@ -4,7 +4,33 @@ ChatGPT y Codex comparten el directorio de plugins. El plugin `plugins/ia-mdi` y
 
 ## ChatGPT desktop / Codex local
 
-Usa el plugin existente `plugins/ia-mdi`. Requiere Tailscale conectado, `IA_MDI_TOKEN` en el entorno del proceso y reiniciar la app.
+Flujo recomendado para usuarios:
+
+1. El administrador emite un token personal con un comando y lo envía en privado:
+
+```bash
+internal admin CLI
+```
+
+2. El usuario clona el repo y ejecuta el instalador; el script pide el token oculto, lo valida, instala el plugin y persiste `IA_MDI_TOKEN` (ya no hay que editar archivos a mano):
+
+```bash
+git clone https://github.com/RubenLezama/ia-mdi-codex-plugin.git
+cd ia-mdi-codex-plugin
+bash scripts/install-codex.sh
+```
+
+En Windows:
+
+```powershell
+git clone https://github.com/RubenLezama/ia-mdi-codex-plugin.git
+cd ia-mdi-codex-plugin
+powershell -ExecutionPolicy Bypass -File scripts\install-codex.ps1
+```
+
+3. Reiniciar la app ChatGPT desktop/Codex y probar con la petición de `confirmar_fixture`.
+
+Instalación manual alternativa:
 
 ```bash
 codex plugin marketplace add $HOME/ia-mdi-codex-plugin
