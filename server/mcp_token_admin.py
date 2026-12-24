@@ -1,0 +1,388 @@
+#!/usr/bin/env python3
+"""HTTP admin service for issuing, listing and revoking IA MDI bearer tokens.
+
+Runs on MCP host behind the existing reverse SSH tunnel. The ERP reaches it
+through mcp_http.py under /admin/* and authenticates with X-MDI-Admin-Token.
+The plaintext token is returned only once by /issue; mcp-users.json keeps
+only its SHA-256 hash.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import fcntl
+import hashlib
+import hmac
+import json
+import os
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+import re
+import secrets
+import shutil
+
+DEFAULT_USERS = "/etc/ia-mdi-codex-pilot/mcp-users.json"
+DEFAULT_TOKENS = "/root/ia-mdi-codex-tokens.txt"
+DEFAULT_SECRET = "/etc/ia-mdi-codex-pilot/token-admin-token"
+DEFAULT_LOCK = "/etc/ia-mdi-codex-pilot/.token-admin.lock"
+MAX_BODY = 16384
+
+
+def read_secret(path: Path) -> str:
+    try:
+        return path.read_text(encoding="utf-8").strip()
+    except OSError:
+        return ""
+
+
+def clean_text(value: object, limit: int) -> str:
+    text = str(value or "").strip()
+    if len(text) > limit:
+        raise ValueError("text_too_long")
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in text):
+        raise ValueError("invalid_characters")
+    return text
+
+
+class TokenStore:
+    def __init__(self, users_path: Path, tokens_path: Path, lock_path: Path):
+        self.users_path = users_path
+        self.tokens_path = tokens_path
+        self.lock_path = lock_path
+
+    def _lock(self):
+        self.lock_path.parent.mkdir(parents=True, exist_ok=True)
+        handle = self.lock_path.open("a+", encoding="utf-8")
+        os.chmod(self.lock_path, 0o600)
+        fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+        return handle
+
+    def _load_users(self) -> dict:
+        if not self.users_path.exists():
+            return {"users": {}}
+        data = json.loads(self.users_path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError("invalid_store")
+        users = data.get("users")
+        if not isinstance(users, dict):
+            data["users"] = {}
+        return data
+
+    def _save_users(self, data: dict) -> None:
+        tmp = self.users_path.with_name(self.users_path.name + ".tmp")
+        tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        os.chmod(tmp, 0o600)
+        os.replace(tmp, self.users_path)
+
+    def _backup(self, path: Path) -> None:
+        if not path.exists():
+            return
+        stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M%S-%f")
+        dst = path.with_name(f"{path.name}.bak-{stamp}")
+        shutil.copy2(path, dst)
+        os.chmod(dst, 0o600)
+
+    @staticmethod
+    def _identity_template(data: dict, username: str) -> dict | None:
+        users = data.get("users")
+        if not isinstance(users, dict):
+            return None
+        for identity in users.values():
+            if isinstance(identity, dict) and identity.get("username") == username:
+                return {
+                    key: value
+                    for key, value in identity.items()
+                    if key not in ("label", "issued_by", "created_at", "source")
+                }
+        return None
+
+    def profiles(self) -> list[dict]:
+        data = self._load_users()
+        users = data.get("users", {})
+        found: dict[str, dict] = {}
+        for identity in users.values():
+            if not isinstance(identity, dict):
+                continue
+            username = str(identity.get("username") or "").strip()
+            if not username:
+                continue
+            entry = found.setdefault(username, {
+                "username": username,
+                "email": str(identity.get("email") or ""),
+                "profile": str(identity.get("profile") or ""),
+                "tokens": 0,
+            })
+            entry["tokens"] += 1
+        return [found[name] for name in sorted(found)]
+
+    def _parse_sections(self) -> tuple[list[str], list[list[str]]]:
+        text = self.tokens_path.read_text(encoding="utf-8") if self.tokens_path.exists() else ""
+        preamble: list[str] = []
+        sections: list[list[str]] = []
+        current: list[str] | None = None
+        for line in text.splitlines():
+            stripped = line.strip()
+            if stripped.startswith("[") and stripped.endswith("]"):
+                if current is not None:
+                    sections.append(current)
+                current = [line]
+            elif current is None:
+                preamble.append(line)
+            else:
+                current.append(line)
+        if current is not None:
+            sections.append(current)
+        return preamble, sections
+
+    @staticmethod
+    def _section_token(section: list[str]) -> str:
+        for line in section[1:]:
+            if "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            if key.strip().lower() == "token":
+                return value.strip()
+        return ""
+
+    def _write_sections(self, preamble: list[str], sections: list[list[str]]) -> None:
+        pre = "\n".join(preamble).rstrip()
+        body = "\n\n".join("\n".join(sec).rstrip() for sec in sections)
+        content = (pre + "\n\n" if pre else "") + body + ("\n" if body else "")
+        tmp = self.tokens_path.with_name(self.tokens_path.name + ".tmp")
+        tmp.write_text(content, encoding="utf-8")
+        os.chmod(tmp, 0o600)
+        os.replace(tmp, self.tokens_path)
+
+    def _append_token_section(self, identity: dict, label: str, token: str) -> str:
+        preamble, sections = self._parse_sections()
+        username = str(identity.get("username") or "token")
+        slug = re.sub(r"[^A-Za-z0-9._-]+", "-", label).strip("-") or "token"
+        stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M%S")
+        section = f"{username}-{slug}-{stamp}"
+        sections.append([
+            f"[{section}]",
+            f"email = {identity.get('email', '')}",
+            f"profile = {identity.get('profile', '')}",
+            f"token = {token}",
+        ])
+        self._write_sections(preamble, sections)
+        return section
+
+    def _remove_token_hash(self, target_hash: str) -> int:
+        preamble, sections = self._parse_sections()
+        kept: list[list[str]] = []
+        removed = 0
+        for sec in sections:
+            token = self._section_token(sec)
+            if token and hashlib.sha256(token.encode("utf-8")).hexdigest() == target_hash:
+                removed += 1
+                continue
+            kept.append(sec)
+        self._write_sections(preamble, kept)
+        return removed
+
+    def list_tokens(self) -> list[dict]:
+        data = self._load_users()
+        users = data.get("users", {})
+        tokens: list[dict] = []
+        for digest, identity in users.items():
+            if not isinstance(identity, dict):
+                continue
+            tokens.append({
+                "hash_prefix": digest[:16],
+                "username": str(identity.get("username") or ""),
+                "email": str(identity.get("email") or ""),
+                "profile": str(identity.get("profile") or ""),
+                "label": str(identity.get("label") or ""),
+                "issued_by": str(identity.get("issued_by") or ""),
+                "created_at": str(identity.get("created_at") or ""),
+            })
+        tokens.sort(key=lambda item: (item["created_at"], item["hash_prefix"]), reverse=True)
+        return tokens
+
+    def issue(self, username: str, label: str, issued_by: str) -> dict:
+        username = username.strip()
+        label = clean_text(label, 80)
+        issued_by = clean_text(issued_by, 80)
+        if not re.fullmatch(r"[A-Za-z0-9._-]{1,64}", username):
+            raise ValueError("invalid_username")
+        lock = self._lock()
+        try:
+            data = self._load_users()
+            base = self._identity_template(data, username)
+            if base is None:
+                raise ValueError("unknown_profile")
+            token = secrets.token_urlsafe(32)
+            digest = hashlib.sha256(token.encode("utf-8")).hexdigest()
+            base["created_at"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+            base["label"] = label
+            base["issued_by"] = issued_by
+            base["source"] = "erp"
+            data.setdefault("users", {})[digest] = base
+            self._backup(self.users_path)
+            self._backup(self.tokens_path)
+            self._save_users(data)
+            section = self._append_token_section(base, label, token)
+            return {
+                "ok": True,
+                "token": token,
+                "hash_prefix": digest[:16],
+                "username": username,
+                "email": base.get("email", ""),
+                "profile": base.get("profile", ""),
+                "label": label,
+                "issued_by": issued_by,
+                "created_at": base["created_at"],
+                "section": section,
+            }
+        finally:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+            lock.close()
+
+    def revoke(self, raw_hash: str) -> dict:
+        raw_hash = raw_hash.strip().lower()
+        if not re.fullmatch(r"[a-f0-9]{12,64}", raw_hash):
+            raise ValueError("invalid_hash")
+        lock = self._lock()
+        try:
+            data = self._load_users()
+            users = data.get("users", {})
+            matches = [h for h in users if h.startswith(raw_hash)]
+            if not matches:
+                return {"ok": True, "revoked": 0}
+            if len(matches) > 1:
+                raise ValueError("ambiguous_hash")
+            target = matches[0]
+            identity = users.get(target) or {}
+            self._backup(self.users_path)
+            self._backup(self.tokens_path)
+            del users[target]
+            self._save_users(data)
+            removed_sections = self._remove_token_hash(target)
+            return {
+                "ok": True,
+                "revoked": 1,
+                "hash_prefix": target[:16],
+                "username": str(identity.get("username") or ""),
+                "removed_sections": removed_sections,
+            }
+        finally:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+            lock.close()
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "MDI-Token-Admin"
+    sys_version = ""
+
+    def log_message(self, *_args):
+        pass
+
+    def send_json(self, status: int, payload: dict) -> None:
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(body)
+
+    def authorized(self) -> bool:
+        expected = read_secret(self.server.secret_path)
+        provided = self.headers.get("X-MDI-Admin-Token", "").strip()
+        return (
+            bool(expected)
+            and len(provided) == len(expected)
+            and hmac.compare_digest(expected.encode("utf-8"), provided.encode("utf-8"))
+        )
+
+    def read_json(self) -> dict:
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            length = 0
+        if length <= 0 or length > MAX_BODY:
+            raise ValueError("invalid_body_length")
+        raw = self.rfile.read(length)
+        try:
+            parsed = json.loads(raw.decode("utf-8"))
+        except (ValueError, UnicodeDecodeError):
+            raise ValueError("invalid_json")
+        if not isinstance(parsed, dict):
+            raise ValueError("json_object_required")
+        return parsed
+
+    def do_GET(self) -> None:
+        path = self.path.split("?", 1)[0].rstrip("/")
+        if path == "/health":
+            self.send_json(200, {"ok": True, "service": "mdi-token-admin"})
+            return
+        if not self.authorized():
+            self.send_json(401, {"ok": False, "error": "unauthorized"})
+            return
+        if path in ("", "/profiles"):
+            self.send_json(200, {"ok": True, "profiles": self.server.store.profiles()})
+            return
+        if path == "/tokens":
+            self.send_json(200, {"ok": True, "tokens": self.server.store.list_tokens()})
+            return
+        if path == "/overview":
+            self.send_json(200, {
+                "ok": True,
+                "profiles": self.server.store.profiles(),
+                "tokens": self.server.store.list_tokens(),
+            })
+            return
+        self.send_json(404, {"ok": False, "error": "not_found"})
+
+    def do_HEAD(self) -> None:
+        self.do_GET()
+
+    def do_POST(self) -> None:
+        path = self.path.split("?", 1)[0].rstrip("/")
+        if not self.authorized():
+            self.send_json(401, {"ok": False, "error": "unauthorized"})
+            return
+        try:
+            payload = self.read_json()
+            if path == "/issue":
+                result = self.server.store.issue(
+                    str(payload.get("username", "")),
+                    str(payload.get("label", "")),
+                    str(payload.get("issued_by", "")),
+                )
+            elif path == "/revoke":
+                hash_value = str(payload.get("hash") or payload.get("hash_prefix") or "")
+                result = self.server.store.revoke(hash_value)
+            else:
+                self.send_json(404, {"ok": False, "error": "not_found"})
+                return
+            self.send_json(200, result)
+        except ValueError as exc:
+            self.send_json(400, {"ok": False, "error": str(exc)})
+        except Exception as exc:  # pragma: no cover - defensive API boundary
+            self.send_json(500, {"ok": False, "error": "internal_error", "detail": str(exc)[:160]})
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=18782)
+    parser.add_argument("--users-file", default=DEFAULT_USERS)
+    parser.add_argument("--tokens-file", default=DEFAULT_TOKENS)
+    parser.add_argument("--secret-file", default=DEFAULT_SECRET)
+    parser.add_argument("--lock-file", default=DEFAULT_LOCK)
+    args = parser.parse_args()
+
+    server = ThreadingHTTPServer((args.host, args.port), Handler)
+    server.daemon_threads = True
+    server.secret_path = Path(args.secret_file)
+    server.store = TokenStore(Path(args.users_file), Path(args.tokens_file), Path(args.lock_file))
+    server.serve_forever()
+
+
+if __name__ == "__main__":
+    main()

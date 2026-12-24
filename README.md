@@ -16,8 +16,8 @@ Los paquetes contienen manifiestos, skills y configuración MCP remota. No inclu
 
 1. Cliente compatible instalado (Codex/ChatGPT desktop, Claude Code, Gemini CLI, Kimi Code CLI, Qwen Code, GitHub Copilot local, Grok Build u OpenCode).
 2. Tailscale instalado, conectado e iniciado sesión en el tailnet de la empresa para alcanzar `mcp-host.invalid`.
-3. Un `IA_MDI_TOKEN` personal emitido por el administrador.
-4. Acceso al repositorio privado `RubenLezama/ia-mdi-codex-plugin` o un checkout local.
+3. A personal `IA_MDI_TOKEN` generated in Impulsos ERP → **Trabajo → Tokens IA MDI** (or issued by an administrator).
+4. Access to the GitHub repository `RubenLezama/ia-mdi-codex-plugin` (or a local checkout).
 
 ## Matriz de plataformas
 
@@ -39,56 +39,80 @@ Los paquetes contienen manifiestos, skills y configuración MCP remota. No inclu
 
 ## Codex / ChatGPT desktop
 
-### Instalación amigable para usuarios
+### Recommended flow: ask Codex to install it
 
-El administrador emite un token personal (no hace falta que el usuario entre por SSH al servidor):
+Users no longer need SSH or manual configuration. The personal token is generated from the ERP:
 
-```bash
-internal admin CLI
-```
-
-El comando imprime un token nuevo una sola vez; el admin lo envía por un canal privado (WhatsApp, email interno, 1Password...). El usuario nunca entra al servidor.
-
-El usuario clona el repo (necesita acceso GitHub) y ejecuta el instalador:
-
-```bash
-git clone https://github.com/RubenLezama/ia-mdi-codex-plugin.git
-cd ia-mdi-codex-plugin
-bash scripts/install-codex.sh
-```
-
-En Windows PowerShell:
-
-```powershell
-git clone https://github.com/RubenLezama/ia-mdi-codex-plugin.git
-cd ia-mdi-codex-plugin
-powershell -ExecutionPolicy Bypass -File scripts\install-codex.ps1
-```
-
-El instalador:
-
-1. Añade el marketplace e instala `ia-mdi@mar-de-impulsos`.
-2. Pide el token sin mostrarlo en pantalla.
-3. Lo valida contra `mdi_fixture` antes de guardarlo.
-4. Guarda el token localmente con permisos `600` y configura `IA_MDI_TOKEN` para escritorio/shell.
-5. Indica reiniciar la app ChatGPT/Codex.
-
-Después solo hay que pedir en Codex:
+1. Open Impulsos ERP → **Trabajo → Tokens IA MDI** (`/ia/tokens_mdi.php`).
+   - Administrators see every IA MDI profile and can issue or revoke tokens for any person.
+   - Users with AI permission see and manage only the profile linked to their ERP user (exact username or email match).
+   - The full token is shown **once**. Copy it or download `ia-mdi-token.txt` and keep it private.
+2. In Codex, ask:
 
 ```text
-Llama a confirmar_fixture de mdi_fixture con valor sentinela-mdi y muéstrame el comprobante.
+Install the IA MDI plugin from the Mar de Impulsos marketplace (GitHub repository
+RubenLezama/ia-mdi-codex-plugin) and configure my personal token from the
+ia-mdi-token file I downloaded. Do not print the token, do not paste it into chat,
+and verify the installation with mdi_fixture.
 ```
 
-### Instalación manual (alternativa)
+Codex can run the published installer itself. The equivalent commands are:
+
+Linux / macOS:
 
 ```bash
-codex plugin marketplace add $HOME/ia-mdi-codex-plugin
+curl -fsSL https://github.com/RubenLezama/ia-mdi-codex-plugin/releases/latest/download/install-codex.sh -o /tmp/install-codex.sh
+bash /tmp/install-codex.sh --token-file "$HOME/Downloads/ia-mdi-token.txt"
+```
+
+Windows PowerShell:
+
+```powershell
+Invoke-WebRequest -Uri "https://github.com/RubenLezama/ia-mdi-codex-plugin/releases/latest/download/install-codex.ps1" -OutFile "$env:TEMP\install-codex.ps1"
+powershell -ExecutionPolicy Bypass -File "$env:TEMP\install-codex.ps1" -TokenFile "$env:USERPROFILE\Downloads\ia-mdi-token.txt"
+```
+
+If the repository is private, the user's GitHub account (or their Codex client) needs access to it, or the installer asset can be shared internally. The installer never prints the token.
+
+What the installer does:
+
+1. Adds the Mar de Impulsos marketplace and installs `ia-mdi@mar-de-impulsos`.
+2. Reads the personal token from the downloaded token file (or asks for it at a hidden prompt when run interactively).
+3. Validates the token against `mdi_fixture` before storing it.
+4. Stores the token locally with `600` permissions and configures `IA_MDI_TOKEN` for the desktop app and shell.
+5. Reminds the user to delete the downloaded token file and restart ChatGPT/Codex.
+
+After restarting the app, ask Codex:
+
+```text
+Call confirmar_fixture from mdi_fixture with valor sentinela-mdi and show me the receipt.
+```
+
+### Token lifecycle from the ERP
+
+- Generate, list and revoke tokens from **Impulsos ERP → Trabajo → Tokens IA MDI**.
+- Each issued token is stored on the IA MDI server only as a SHA-256 hash; the ERP never stores the plaintext token.
+- Revoking a token takes effect immediately for all AI clients using it.
+- The legacy server CLI (`internal admin CLI (not needed for normal operation)`) remains available for support but is not needed for normal operation.
+
+### Manual installation (alternative for developers)
+
+```bash
+git clone https://github.com/RubenLezama/ia-mdi-codex-plugin.git
+cd ia-mdi-codex-plugin
+bash scripts/install-codex.sh --token-file /path/to/ia-mdi-token.txt
+```
+
+Or without the installer:
+
+```bash
+codex plugin marketplace add RubenLezama/ia-mdi-codex-plugin --ref main
 codex plugin add ia-mdi@mar-de-impulsos
 ```
 
-En la app ChatGPT desktop / Codex: **Plugins** → instalar `IA MDI` desde el marketplace local o desde GitHub (`RubenLezama/ia-mdi-codex-plugin`).
+In the ChatGPT desktop / Codex app: **Plugins** → install `IA MDI` from the local marketplace or from GitHub (`RubenLezama/ia-mdi-codex-plugin`).
 
-El plugin lee el token de `IA_MDI_TOKEN` en el entorno del proceso. Para ChatGPT desktop/Codex hay que reiniciar la app después de configurar la variable.
+The plugin reads the token from `IA_MDI_TOKEN` in the process environment. Restart the ChatGPT desktop / Codex app after configuring the variable.
 
 ## Configurar el token personal
 
@@ -182,9 +206,12 @@ platforms/grok/README.md                Guía Grok Build + config.toml
 platforms/perplexity/README.md          Guía Perplexity + connectors.json
 platforms/opencode/README.md            Guía OpenCode + opencode.json
 scripts/sync_plugin_skills.py           Sincroniza skills/assets desde plugins/ia-mdi
-scripts/install-codex.sh                Instalador amigable Codex (Linux/macOS)
-scripts/install-codex.ps1               Instalador amigable Codex (Windows)
-scripts/ia-mdi-token-admin.py           Helper admin de tokens (issue/list/revoke; copia en MCP host como ia-mdi-issue-token)
+scripts/install-codex.sh                Friendly Codex installer (Linux/macOS; supports --token-file)
+scripts/install-codex.ps1               Friendly Codex installer (Windows; supports -TokenFile)
+scripts/ia-mdi-token-admin.py           Admin CLI helper (issue/list/revoke; deployed on MCP host as ia-mdi-issue-token)
+server/mcp_http.py                      MCP host MCP HTTP bridge (+ /admin proxy to the token admin service)
+server/mcp_token_admin.py               MCP host token admin HTTP service (profiles/tokens/issue/revoke)
+.github/workflows/release.yml           Builds release assets (installers + plugin ZIP + SHA256SUMS)
 ```
 
 Las skills canónicas están en `plugins/ia-mdi/skills`. Tras editarlas, ejecutar `python3 scripts/sync_plugin_skills.py` para actualizar los paquetes de plataforma.

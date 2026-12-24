@@ -1,15 +1,65 @@
 #!/usr/bin/env bash
 # Friendly Codex installer for IA MDI (Linux/macOS).
+#
+# Can run interactively (hidden token prompt), from a downloaded token file, or
+# from the GitHub release asset. The token is never printed and is validated
+# before being stored with 600 permissions.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-MARKETPLACE_REF="main"
+MARKETPLACE_REF="${IA_MDI_MARKETPLACE_REF:-main}"
+TOKEN_FILE="${IA_MDI_TOKEN_FILE:-}"
+SOURCE_OVERRIDE="${IA_MDI_SOURCE:-}"
+
+usage() {
+  cat <<'EOF'
+Usage: install-codex.sh [--token-file PATH] [--source SOURCE] [--ref REF]
+
+Environment variables:
+  IA_MDI_TOKEN_FILE   Path to a file containing the personal token (one line).
+  IA_MDI_TOKEN        Personal token (prefer the token file to avoid shell history).
+  IA_MDI_SOURCE       Marketplace repo (owner/repo) or local marketplace folder.
+  IA_MDI_MARKETPLACE_REF  Git ref for the GitHub marketplace (default: main).
+  CODEX_BIN           Explicit path to the Codex CLI binary.
+
+The installer adds the Mar de Impulsos marketplace, installs ia-mdi@mar-de-impulsos,
+validates the personal token against mdi_fixture, stores it locally with 600
+permissions and configures IA_MDI_TOKEN for the desktop app and shell.
+EOF
+}
 
 fail() {
   echo "Error: $*" >&2
   exit 1
 }
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --token-file)
+      [ $# -ge 2 ] || fail "--token-file needs a path."
+      TOKEN_FILE="$2"
+      shift 2
+      ;;
+    --source)
+      [ $# -ge 2 ] || fail "--source needs a value."
+      SOURCE_OVERRIDE="$2"
+      shift 2
+      ;;
+    --ref)
+      [ $# -ge 2 ] || fail "--ref needs a value."
+      MARKETPLACE_REF="$2"
+      shift 2
+      ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    *)
+      fail "Unknown option: $1 (use --help)"
+      ;;
+  esac
+done
 
 find_codex() {
   if [ -n "${CODEX_BIN:-}" ] && [ -x "$CODEX_BIN" ]; then
@@ -29,25 +79,36 @@ find_codex() {
 }
 
 CODEX="$(find_codex || true)"
-[ -n "$CODEX" ] || fail "No encontré Codex CLI. Instala Codex o abre la app ChatGPT/Codex una vez."
+[ -n "$CODEX" ] || fail "Codex CLI not found. Install Codex or open the ChatGPT/Codex desktop app once."
 
-if [ -n "${IA_MDI_SOURCE:-}" ]; then
-  SOURCE="$IA_MDI_SOURCE"
+if [ -n "$SOURCE_OVERRIDE" ]; then
+  SOURCE="$SOURCE_OVERRIDE"
 elif [ -f "$REPO_ROOT/.agents/plugins/marketplace.json" ]; then
   SOURCE="$REPO_ROOT"
 else
   SOURCE="RubenLezama/ia-mdi-codex-plugin"
 fi
 
-if [ -z "${IA_MDI_TOKEN:-}" ]; then
-  printf 'Pega tu IA_MDI_TOKEN (no se mostrará): '
-  IFS= read -r -s IA_MDI_TOKEN
+TOKEN=""
+if [ -n "${IA_MDI_TOKEN:-}" ]; then
+  TOKEN="$IA_MDI_TOKEN"
+  unset IA_MDI_TOKEN
+elif [ -n "$TOKEN_FILE" ]; then
+  [ -r "$TOKEN_FILE" ] || fail "Token file is not readable: $TOKEN_FILE"
+  TOKEN="$(tr -d '\r\n' < "$TOKEN_FILE")"
+else
+  if [ ! -t 0 ]; then
+    fail "No token provided. Save the token file from the ERP and run with --token-file ~/Downloads/ia-mdi-token.txt (or set IA_MDI_TOKEN_FILE)."
+  fi
+  printf 'Paste your IA MDI personal token (hidden, not printed): '
+  IFS= read -r -s TOKEN
   printf '\n'
 fi
 
-[ -n "$IA_MDI_TOKEN" ] || fail "Falta el token personal IA_MDI_TOKEN."
-case "$IA_MDI_TOKEN" in
-  *[[:space:]]*) fail "El token no puede contener espacios." ;;
+TOKEN="$(printf '%s' "$TOKEN" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+[ -n "$TOKEN" ] || fail "Missing personal IA MDI token."
+case "$TOKEN" in
+  *[[:space:]]*) fail "The token cannot contain spaces or line breaks." ;;
 esac
 
 if command -v curl >/dev/null 2>&1; then
@@ -55,15 +116,17 @@ if command -v curl >/dev/null 2>&1; then
     -X POST "https://mcp-host.invalid:8447/fixture/mcp" \
     -H "Content-Type: application/json" \
     -H "Accept: application/json, text/event-stream" \
-    -H "Authorization: Bearer $IA_MDI_TOKEN" \
+    -H "Authorization: Bearer $TOKEN" \
     --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"ia-mdi-installer","version":"1.0"}}}' || true)"
   if [ "$HTTP_CODE" != "200" ]; then
-    fail "El servidor rechazó el token (HTTP $HTTP_CODE). Comprueba Tailscale y el token."
+    fail "The IA MDI server rejected the token (HTTP ${HTTP_CODE:-000}). Check Tailscale and the token, then try again."
   fi
-  echo "Token validado contra IA MDI."
+  echo "Token validated against IA MDI."
+else
+  echo "curl not found; skipping remote token validation."
 fi
 
-echo "Añadiendo marketplace..."
+echo "Adding Mar de Impulsos marketplace..."
 if [[ "$SOURCE" == */* && "$SOURCE" != /* && "$SOURCE" != ./* && "$SOURCE" != ../* ]]; then
   "$CODEX" plugin marketplace add "$SOURCE" --ref "$MARKETPLACE_REF" >/dev/null 2>&1 || \
     "$CODEX" plugin marketplace add "$SOURCE" --ref "$MARKETPLACE_REF"
@@ -72,7 +135,7 @@ else
     "$CODEX" plugin marketplace add "$SOURCE"
 fi
 
-echo "Instalando plugin IA MDI..."
+echo "Installing IA MDI plugin..."
 "$CODEX" plugin add ia-mdi@mar-de-impulsos >/dev/null 2>&1 || \
   "$CODEX" plugin add ia-mdi@mar-de-impulsos
 
@@ -80,7 +143,7 @@ CONFIG_DIR="$HOME/.config/ia-mdi"
 mkdir -p "$CONFIG_DIR"
 chmod 700 "$CONFIG_DIR"
 umask 077
-printf '%s' "$IA_MDI_TOKEN" > "$CONFIG_DIR/token"
+printf '%s' "$TOKEN" > "$CONFIG_DIR/token"
 chmod 600 "$CONFIG_DIR/token"
 
 ENV_SH="$CONFIG_DIR/env.sh"
@@ -105,9 +168,16 @@ add_shell_loader "$HOME/.profile"
 [ -f "$HOME/.bashrc" ] && add_shell_loader "$HOME/.bashrc"
 [ -f "$HOME/.zshrc" ] && add_shell_loader "$HOME/.zshrc"
 
+if [ -n "$TOKEN_FILE" ] && command -v stat >/dev/null 2>&1; then
+  PERM="$(stat -c '%a' "$TOKEN_FILE" 2>/dev/null || stat -f '%Lp' "$TOKEN_FILE" 2>/dev/null || true)"
+  if [ -n "$PERM" ] && [ "$PERM" != "600" ] && [ "$PERM" != "400" ]; then
+    echo "Warning: $TOKEN_FILE is readable by other users. Delete it after installation." >&2
+  fi
+fi
+
 OS="$(uname -s)"
 if [ "$OS" = "Darwin" ]; then
-  launchctl setenv IA_MDI_TOKEN "$IA_MDI_TOKEN" 2>/dev/null || true
+  launchctl setenv IA_MDI_TOKEN "$TOKEN" 2>/dev/null || true
   AGENT_DIR="$HOME/Library/LaunchAgents"
   AGENT_PLIST="$AGENT_DIR/com.mardeimpulsos.ia-mdi-env.plist"
   mkdir -p "$AGENT_DIR"
@@ -134,16 +204,19 @@ PLIST
 else
   ENV_DIR="$HOME/.config/environment.d"
   mkdir -p "$ENV_DIR"
-  printf 'IA_MDI_TOKEN=%s\n' "$IA_MDI_TOKEN" > "$ENV_DIR/90-ia-mdi.conf"
+  printf 'IA_MDI_TOKEN=%s\n' "$TOKEN" > "$ENV_DIR/90-ia-mdi.conf"
   chmod 600 "$ENV_DIR/90-ia-mdi.conf"
   if command -v systemctl >/dev/null 2>&1; then
-    systemctl --user set-environment "IA_MDI_TOKEN=$IA_MDI_TOKEN" >/dev/null 2>&1 || true
+    systemctl --user set-environment "IA_MDI_TOKEN=$TOKEN" >/dev/null 2>&1 || true
   fi
 fi
 
 echo
-echo "IA MDI instalado en Codex."
-echo "Token guardado en $CONFIG_DIR/token (permisos 600)."
-echo "Cierra y vuelve a abrir la app ChatGPT/Codex para que cargue IA_MDI_TOKEN."
-echo "Prueba en Codex:"
-echo "  Llama a confirmar_fixture de mdi_fixture con valor sentinela-mdi y muéstrame el comprobante."
+echo "IA MDI installed in Codex."
+echo "Token stored in $CONFIG_DIR/token (permissions 600)."
+if [ -n "$TOKEN_FILE" ]; then
+  echo "Delete the downloaded token file after installation: $TOKEN_FILE"
+fi
+echo "Close and reopen the ChatGPT/Codex app so it picks up IA_MDI_TOKEN."
+echo "Then ask Codex:"
+echo "  Call confirmar_fixture from mdi_fixture with valor sentinela-mdi and show me the receipt."
