@@ -23,6 +23,7 @@ import secrets
 import shutil
 
 DEFAULT_USERS = "/etc/ia-mdi-codex-pilot/mcp-users.json"
+DEFAULT_PROFILES = "/etc/ia-mdi-codex-pilot/mcp-profiles.json"
 DEFAULT_TOKENS = "/root/ia-mdi-codex-tokens.txt"
 DEFAULT_SECRET = "/etc/ia-mdi-codex-pilot/token-admin-token"
 DEFAULT_LOCK = "/etc/ia-mdi-codex-pilot/.token-admin.lock"
@@ -46,10 +47,11 @@ def clean_text(value: object, limit: int) -> str:
 
 
 class TokenStore:
-    def __init__(self, users_path: Path, tokens_path: Path, lock_path: Path):
+    def __init__(self, users_path: Path, tokens_path: Path, lock_path: Path, profiles_path: Path | None = None):
         self.users_path = users_path
         self.tokens_path = tokens_path
         self.lock_path = lock_path
+        self.profiles_path = profiles_path or users_path.with_name("mcp-profiles.json")
 
     def _lock(self):
         self.lock_path.parent.mkdir(parents=True, exist_ok=True)
@@ -83,8 +85,41 @@ class TokenStore:
         shutil.copy2(path, dst)
         os.chmod(dst, 0o600)
 
-    @staticmethod
-    def _identity_template(data: dict, username: str) -> dict | None:
+    def _load_catalog(self) -> dict[str, dict]:
+        if not self.profiles_path or not self.profiles_path.exists():
+            return {}
+        try:
+            data = json.loads(self.profiles_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError, UnicodeDecodeError):
+            return {}
+        entries = data.get("profiles", data) if isinstance(data, dict) else data
+        catalog: dict[str, dict] = {}
+        if isinstance(entries, dict):
+            pairs = list(entries.items())
+        elif isinstance(entries, list):
+            pairs = [(str(item.get("username") or ""), item) for item in entries if isinstance(item, dict)]
+        else:
+            pairs = []
+        for key, entry in pairs:
+            if not isinstance(entry, dict):
+                continue
+            username = str(entry.get("username") or key).strip()
+            if not username:
+                continue
+            catalog[username] = {
+                "username": username,
+                "email": str(entry.get("email") or ""),
+                "profile": str(entry.get("profile") or ""),
+                "files_user": str(entry.get("files_user") or ""),
+                "browser_user": str(entry.get("browser_user") or ""),
+                "browser_chat": str(entry.get("browser_chat") or ""),
+            }
+        return catalog
+
+    def _identity_template(self, data: dict, username: str) -> dict | None:
+        catalog_entry = self._load_catalog().get(username)
+        if catalog_entry is not None:
+            return dict(catalog_entry)
         users = data.get("users")
         if not isinstance(users, dict):
             return None
@@ -100,20 +135,33 @@ class TokenStore:
     def profiles(self) -> list[dict]:
         data = self._load_users()
         users = data.get("users", {})
-        found: dict[str, dict] = {}
+        counts: dict[str, int] = {}
         for identity in users.values():
             if not isinstance(identity, dict):
                 continue
             username = str(identity.get("username") or "").strip()
-            if not username:
+            if username:
+                counts[username] = counts.get(username, 0) + 1
+        found: dict[str, dict] = {}
+        for username, template in self._load_catalog().items():
+            found[username] = {
+                "username": username,
+                "email": template.get("email", ""),
+                "profile": template.get("profile", ""),
+                "tokens": counts.get(username, 0),
+            }
+        for identity in users.values():
+            if not isinstance(identity, dict):
                 continue
-            entry = found.setdefault(username, {
+            username = str(identity.get("username") or "").strip()
+            if not username or username in found:
+                continue
+            found[username] = {
                 "username": username,
                 "email": str(identity.get("email") or ""),
                 "profile": str(identity.get("profile") or ""),
-                "tokens": 0,
-            })
-            entry["tokens"] += 1
+                "tokens": counts.get(username, 0),
+            }
         return [found[name] for name in sorted(found)]
 
     def _parse_sections(self) -> tuple[list[str], list[list[str]]]:
@@ -213,6 +261,9 @@ class TokenStore:
             base = self._identity_template(data, username)
             if base is None:
                 raise ValueError("unknown_profile")
+            if not re.fullmatch(r"mdiwork\d+", str(base.get("profile") or "")):
+                raise ValueError("invalid_profile_template")
+            base["username"] = username
             token = secrets.token_urlsafe(32)
             digest = hashlib.sha256(token.encode("utf-8")).hexdigest()
             base["created_at"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
@@ -372,6 +423,7 @@ def main() -> None:
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=18782)
     parser.add_argument("--users-file", default=DEFAULT_USERS)
+    parser.add_argument("--profiles-file", default=DEFAULT_PROFILES)
     parser.add_argument("--tokens-file", default=DEFAULT_TOKENS)
     parser.add_argument("--secret-file", default=DEFAULT_SECRET)
     parser.add_argument("--lock-file", default=DEFAULT_LOCK)
@@ -380,7 +432,7 @@ def main() -> None:
     server = ThreadingHTTPServer((args.host, args.port), Handler)
     server.daemon_threads = True
     server.secret_path = Path(args.secret_file)
-    server.store = TokenStore(Path(args.users_file), Path(args.tokens_file), Path(args.lock_file))
+    server.store = TokenStore(Path(args.users_file), Path(args.tokens_file), Path(args.lock_file), Path(args.profiles_file))
     server.serve_forever()
 
 

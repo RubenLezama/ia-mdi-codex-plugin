@@ -211,6 +211,7 @@ scripts/install-codex.ps1               Friendly Codex installer (Windows; suppo
 scripts/ia-mdi-token-admin.py           Admin CLI helper (issue/list/revoke; deployed on MCP host as ia-mdi-issue-token)
 server/mcp_http.py                      MCP host MCP HTTP bridge (+ /admin proxy to the token admin service)
 server/mcp_token_admin.py               MCP host token admin HTTP service (profiles/tokens/issue/revoke)
+server/mcp-profiles.example.json        Stable IA MDI profile catalog template (profiles independent from tokens)
 scripts/build-release-assets.sh         Builds release assets (installers + plugin ZIP + SHA256SUMS)
 ```
 
