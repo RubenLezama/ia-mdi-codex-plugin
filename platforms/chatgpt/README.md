@@ -17,14 +17,14 @@ ChatGPT and Codex share the plugin directory. The `plugins/ia-mdi` package and t
 
    ```bash
    curl -fsSL https://github.com/RubenLezama/ia-mdi-codex-plugin/releases/latest/download/install-codex.sh -o /tmp/install-codex.sh
-   bash /tmp/install-codex.sh --token-file "$HOME/Downloads/ia-mdi-token.txt"
+   bash /tmp/install-codex.sh
    ```
 
    On Windows PowerShell:
 
    ```powershell
    Invoke-WebRequest -Uri "https://github.com/RubenLezama/ia-mdi-codex-plugin/releases/latest/download/install-codex.ps1" -OutFile "$env:TEMP\install-codex.ps1"
-   powershell -ExecutionPolicy Bypass -File "$env:TEMP\install-codex.ps1" -TokenFile "$env:USERPROFILE\Downloads\ia-mdi-token.txt"
+   powershell -ExecutionPolicy Bypass -File "$env:TEMP\install-codex.ps1"
    ```
 
 3. Restart ChatGPT desktop / Codex and verify:

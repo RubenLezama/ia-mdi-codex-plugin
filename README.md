@@ -62,14 +62,14 @@ Linux / macOS:
 
 ```bash
 curl -fsSL https://github.com/RubenLezama/ia-mdi-codex-plugin/releases/latest/download/install-codex.sh -o /tmp/install-codex.sh
-bash /tmp/install-codex.sh --token-file "$HOME/Downloads/ia-mdi-token.txt"
+bash /tmp/install-codex.sh
 ```
 
 Windows PowerShell:
 
 ```powershell
 Invoke-WebRequest -Uri "https://github.com/RubenLezama/ia-mdi-codex-plugin/releases/latest/download/install-codex.ps1" -OutFile "$env:TEMP\install-codex.ps1"
-powershell -ExecutionPolicy Bypass -File "$env:TEMP\install-codex.ps1" -TokenFile "$env:USERPROFILE\Downloads\ia-mdi-token.txt"
+powershell -ExecutionPolicy Bypass -File "$env:TEMP\install-codex.ps1"
 ```
 
 If the repository is private, the user's GitHub account (or their Codex client) needs access to it, or the installer asset can be shared internally. The installer never prints the token.

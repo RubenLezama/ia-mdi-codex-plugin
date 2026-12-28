@@ -23,6 +23,9 @@ Environment variables:
   IA_MDI_MARKETPLACE_REF  Git ref for the GitHub marketplace (default: main).
   CODEX_BIN           Explicit path to the Codex CLI binary.
 
+If no token file is given, the installer looks for ia-mdi-token.txt in
+~/Downloads, ~/Descargas, the current folder and /tmp (in that order).
+
 The installer adds the Mar de Impulsos marketplace, installs ia-mdi@mar-de-impulsos,
 validates the personal token against mdi_fixture, stores it locally with 600
 permissions and configures IA_MDI_TOKEN for the desktop app and shell.
@@ -89,6 +92,20 @@ else
   SOURCE="RubenLezama/ia-mdi-codex-plugin"
 fi
 
+if [ -z "${IA_MDI_TOKEN:-}" ] && [ -z "$TOKEN_FILE" ]; then
+  for candidate in \
+    "$HOME/Downloads/ia-mdi-token.txt" \
+    "$HOME/Descargas/ia-mdi-token.txt" \
+    "$PWD/ia-mdi-token.txt" \
+    "/tmp/ia-mdi-token.txt"; do
+    if [ -r "$candidate" ]; then
+      TOKEN_FILE="$candidate"
+      echo "Using token file: $TOKEN_FILE"
+      break
+    fi
+  done
+fi
+
 TOKEN=""
 if [ -n "${IA_MDI_TOKEN:-}" ]; then
   TOKEN="$IA_MDI_TOKEN"
@@ -98,7 +115,7 @@ elif [ -n "$TOKEN_FILE" ]; then
   TOKEN="$(tr -d '\r\n' < "$TOKEN_FILE")"
 else
   if [ ! -t 0 ]; then
-    fail "No token provided. Save the token file from the ERP and run with --token-file ~/Downloads/ia-mdi-token.txt (or set IA_MDI_TOKEN_FILE)."
+    fail "No token provided. Save the token file from the ERP in ~/Downloads/ia-mdi-token.txt or run with --token-file /path/to/ia-mdi-token.txt."
   fi
   printf 'Paste your IA MDI personal token (hidden, not printed): '
   IFS= read -r -s TOKEN

@@ -15,6 +15,7 @@ $ErrorActionPreference = "Stop"
 if ($Help) {
     Write-Host "Usage: install-codex.ps1 [-TokenFile PATH] [-Source SOURCE] [-Ref REF]"
     Write-Host "Environment variables: IA_MDI_TOKEN_FILE, IA_MDI_TOKEN, IA_MDI_SOURCE, IA_MDI_MARKETPLACE_REF, CODEX_BIN"
+    Write-Host "If no token file is given, looks for ia-mdi-token.txt in Downloads, Descargas, current folder and TEMP."
     exit 0
 }
 
@@ -43,6 +44,22 @@ if (-not $Source) {
 }
 
 $Token = $env:IA_MDI_TOKEN
+if (-not $Token -and -not $TokenFile) {
+    $candidates = @(
+        (Join-Path $env:USERPROFILE "Downloads\ia-mdi-token.txt"),
+        (Join-Path $env:USERPROFILE "Descargas\ia-mdi-token.txt"),
+        (Join-Path (Get-Location).Path "ia-mdi-token.txt"),
+        (Join-Path $env:TEMP "ia-mdi-token.txt")
+    )
+    foreach ($candidate in $candidates) {
+        if (Test-Path -LiteralPath $candidate) {
+            $TokenFile = $candidate
+            Write-Host "Using token file: $TokenFile"
+            break
+        }
+    }
+}
+
 if ($Token) {
     Remove-Item Env:IA_MDI_TOKEN -ErrorAction SilentlyContinue
 } elseif ($TokenFile) {
@@ -51,7 +68,7 @@ if ($Token) {
 } else {
     try { $interactive = -not [Console]::IsInputRedirected } catch { $interactive = $false }
     if (-not $interactive) {
-        throw "No token provided. Save the token file from the ERP and run with -TokenFile `"$env:USERPROFILE\Downloads\ia-mdi-token.txt`" (or set IA_MDI_TOKEN_FILE)."
+        throw "No token provided. Save the token file from the ERP in Downloads\ia-mdi-token.txt or run with -TokenFile `"$env:USERPROFILE\Downloads\ia-mdi-token.txt`"."
     }
     $secure = Read-Host "Paste your IA MDI personal token (hidden, not printed)" -AsSecureString
     $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
