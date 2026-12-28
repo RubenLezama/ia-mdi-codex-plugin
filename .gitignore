@@ -7,3 +7,17 @@ tokens*
 *.token
 __pycache__/
 *.pyc
+*.bak
+*.bak-*
+*.pem
+*.key
+.secrets
+.openai-image
+.google-image
+google.json
+mcp-users.json
+mcp-profiles.json
+mcp-http-token
+token-admin-token
+*.sqlite
+*.sqlite-*

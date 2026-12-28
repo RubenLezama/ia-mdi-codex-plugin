@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """HTTP admin service for issuing, listing and revoking IA MDI bearer tokens.
 
-Runs on MCP host behind the existing reverse SSH tunnel. The ERP reaches it
-through mcp_http.py under /admin/* and authenticates with X-MDI-Admin-Token.
-The plaintext token is returned only once by /issue; mcp-users.json keeps
-only its SHA-256 hash.
+Runs on the private MCP host. The ERP reaches it through mcp_http.py under
+/admin/* and authenticates with X-MDI-Admin-Token. The plaintext token is
+returned only once by /issue; mcp-users.json keeps only its SHA-256 hash.
 """
 
 from __future__ import annotations

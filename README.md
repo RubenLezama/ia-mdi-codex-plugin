@@ -44,8 +44,7 @@ Los paquetes contienen manifiestos, skills y configuración MCP remota. No inclu
 Users no longer need SSH or manual configuration. The personal token is generated from the ERP:
 
 1. Open Impulsos ERP → **Trabajo → Tokens IA MDI** (`/ia/tokens_mdi.php`).
-   - Administrators see every IA MDI profile and can issue or revoke tokens for any person.
-   - Users with AI permission see and manage only the profile linked to their ERP user (exact username or email match).
+   - Authorized token managers can assign profiles to active employees and issue or revoke their tokens.
    - The full token is shown **once**. Copy it or download `ia-mdi-token.txt` and keep it private.
 2. In Codex, ask:
 
@@ -93,7 +92,7 @@ Call confirmar_fixture from mdi_fixture with valor sentinela-mdi and show me the
 - Generate, list and revoke tokens from **Impulsos ERP → Trabajo → Tokens IA MDI**.
 - Each issued token is stored on the IA MDI server only as a SHA-256 hash; the ERP never stores the plaintext token.
 - Revoking a token takes effect immediately for all AI clients using it.
-- The legacy server CLI (`internal admin CLI (not needed for normal operation)`) remains available for support but is not needed for normal operation.
+- The server keeps an internal support CLI for administrators; it is not needed for normal operation.
 
 ### Manual installation (alternative for developers)
 
@@ -151,7 +150,7 @@ Añadirlo al perfil de shell o a la sesión de escritorio; después reiniciar el
 Llama a confirmar_fixture de mdi_fixture con valor sentinela-mdi y muéstrame el comprobante.
 ```
 
-3. Resultado esperado: comprobante como `MDI21-receipt` (recibo del host MCP).
+3. Resultado esperado: el comprobante que devuelve `mdi_fixture`.
 4. Pruebas de solo lectura:
    - `consultar_google` con `accion: "drive_listar"`.
    - `erp_catalogo`.
@@ -165,7 +164,7 @@ Si devuelve `unauthorized`, comprobar la conexión a internet, `IA_MDI_TOKEN` y 
 - ERP y Google Workspace son solo lectura.
 - Enviar/responder correo y crear eventos de Calendar requieren petición explícita y confirmación del usuario. El servidor aplica claves de idempotencia (`clave_envio` / `clave_operacion`) y destinos/calendarios permitidos por perfil.
 - Archivos y navegador usan el ID de cuenta IA MDI del usuario; el estado queda aislado por usuario.
-- La generación de imágenes depende del permiso configurado en el servicio de archivos.
+- La generación de imágenes está disponible para los perfiles IA MDI autorizados.
 - Los plugins nunca contienen credenciales. Los tokens personales se guardan solo en el servidor (hasheados) y en el entorno/config local del usuario.
 
 ## Endpoints remotos
@@ -182,7 +181,7 @@ Todos los endpoints son HTTPS públicos en `mcp.ideidev.com` (Cloudflare Tunnel)
 | `mdi_archivos` | `/files/mcp` | Generación de archivos/imágenes |
 | `mdi_navegador` | `/browser/mcp` | Navegador de solo lectura |
 
-El servidor mapea el hash de cada token al perfil Linux y cuenta IA MDI del usuario (`perfil1`, `perfil2`, `perfil3`). Los hashes están en `/etc/ia-mdi-codex-pilot/mcp-users.json` en `MCP host`; los tokens en claro solo en `/root/ia-mdi-codex-tokens.txt` propiedad de root.
+El servidor asigna cada token a un perfil IA MDI aislado y guarda únicamente su hash SHA-256 en almacenamiento privado. Los tokens en claro se muestran una sola vez al emitirlos y no están incluidos en este repositorio.
 
 ## Estructura del repositorio
 
@@ -208,9 +207,9 @@ platforms/opencode/README.md            Guía OpenCode + opencode.json
 scripts/sync_plugin_skills.py           Sincroniza skills/assets desde plugins/ia-mdi
 scripts/install-codex.sh                Friendly Codex installer (Linux/macOS; supports --token-file)
 scripts/install-codex.ps1               Friendly Codex installer (Windows; supports -TokenFile)
-scripts/ia-mdi-token-admin.py           Admin CLI helper (issue/list/revoke; deployed on MCP host as ia-mdi-issue-token)
-server/mcp_http.py                      MCP host MCP HTTP bridge (+ /admin proxy to the token admin service)
-server/mcp_token_admin.py               MCP host token admin HTTP service (profiles/tokens/issue/revoke)
+scripts/ia-mdi-token-admin.py           Admin CLI helper (issue/list/revoke)
+server/mcp_http.py                      MCP HTTP bridge (+ /admin proxy to the token admin service)
+server/mcp_token_admin.py               Token admin HTTP service (profiles/tokens/issue/revoke)
 server/mcp-profiles.example.json        Stable IA MDI profile catalog template (profiles independent from tokens)
 scripts/build-release-assets.sh         Builds release assets (installers + plugin ZIP + SHA256SUMS)
 ```

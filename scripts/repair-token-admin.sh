@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Repair the IA MDI token admin service on MCP host (run as root).
+# Repair the IA MDI token admin service on the MCP host (run as root).
 #
 # 1. Updates mcp_token_admin.py so profiles come from a stable catalog file
 #    instead of being derived only from active tokens.
@@ -13,7 +13,7 @@
 set -euo pipefail
 
 if [ "${IA_MDI_ALLOW_NONROOT:-0}" != "1" ]; then
-  [ "$(id -u)" = "0" ] || { echo "Run this script as root on MCP host." >&2; exit 1; }
+  [ "$(id -u)" = "0" ] || { echo "Run this script as root on the IA MDI host." >&2; exit 1; }
 fi
 
 RAW_BASE="${IA_MDI_RAW_BASE:-https://raw.githubusercontent.com/RubenLezama/ia-mdi-codex-plugin/main}"
@@ -24,7 +24,7 @@ PROFILES_FILE="$USERS_DIR/mcp-profiles.json"
 SERVICE="${IA_MDI_TOKEN_SERVICE:-mdi-token-admin.service}"
 
 if [ ! -f "$ADMIN_PY" ]; then
-  echo "Missing $ADMIN_PY; is this MCP host?" >&2
+  echo "Missing $ADMIN_PY; is this the IA MDI host?" >&2
   exit 1
 fi
 

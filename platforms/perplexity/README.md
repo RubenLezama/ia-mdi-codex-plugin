@@ -11,7 +11,7 @@ cd $HOME/ia-mdi-codex-plugin/plugins
 zip -r /tmp/ia-mdi-agent.zip ia-mdi-agent
 ```
 
-Si el repo fuese público, también se puede importar la URL de la carpeta `plugins/ia-mdi-agent` desde **Import plugin from GitHub**.
+También se puede importar la URL de la carpeta `plugins/ia-mdi-agent` desde **Import plugin from GitHub**.
 
 ## 2. Añadir conectores MCP
 

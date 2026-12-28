@@ -1,9 +1,9 @@
 {
   "profiles": {
-    "perfil2": {
-      "username": "perfil2",
+    "empleado": {
+      "username": "empleado",
       "email": "empleado@example.com",
-      "profile": "mdiwork05",
+      "profile": "mdiwork01",
       "files_user": "REPLACE_WITH_LIBRECHAT_FILES_USER_ID",
       "browser_user": "REPLACE_WITH_LIBRECHAT_BROWSER_USER_ID",
       "browser_chat": "REPLACE_WITH_LIBRECHAT_BROWSER_CHAT_ID",

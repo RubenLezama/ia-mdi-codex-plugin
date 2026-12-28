@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""HTTP JSON-RPC bridge for IA MDI MCP servers on MCP host.
+"""HTTP JSON-RPC bridge for IA MDI MCP servers.
 
 Routes:
   /mcp (or /fixture/mcp) -> mdi_fixture (synthetic connectivity fixture)

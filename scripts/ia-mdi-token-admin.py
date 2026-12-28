@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Admin helper for issuing and revoking IA MDI MCP bearer tokens on MCP host."""
+"""Admin helper for issuing and revoking IA MDI MCP bearer tokens on the MCP host."""
 
 from __future__ import annotations
 
@@ -93,8 +93,8 @@ def main() -> None:
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_issue = sub.add_parser("issue", help="Emite un token nuevo para un perfil")
-    p_issue.add_argument("username", help="Perfil: perfil1, perfil2, perfil3...")
-    p_issue.add_argument("--label", help="Etiqueta para /root/ia-mdi-codex-tokens.txt")
+    p_issue.add_argument("username", help="Nombre del perfil IA MDI")
+    p_issue.add_argument("--label", help="Etiqueta del token")
 
     p_list = sub.add_parser("list", help="Lista perfiles disponibles")
 
