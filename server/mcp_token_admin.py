@@ -16,11 +16,13 @@ import hashlib
 import hmac
 import json
 import os
+import pwd
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import re
 import secrets
 import shutil
+import uuid
 
 DEFAULT_USERS = "/etc/ia-mdi-codex-pilot/mcp-users.json"
 DEFAULT_PROFILES = "/etc/ia-mdi-codex-pilot/mcp-profiles.json"
@@ -113,8 +115,33 @@ class TokenStore:
                 "files_user": str(entry.get("files_user") or ""),
                 "browser_user": str(entry.get("browser_user") or ""),
                 "browser_chat": str(entry.get("browser_chat") or ""),
+                "erp_user_id": int(entry.get("erp_user_id") or 0),
+                "erp_username": str(entry.get("erp_username") or ""),
+                "display_name": str(entry.get("display_name") or ""),
             }
         return catalog
+
+    def _save_catalog(self, catalog: dict[str, dict]) -> None:
+        payload = {"profiles": {
+            username: {
+                "username": username,
+                "email": template.get("email", ""),
+                "profile": template.get("profile", ""),
+                "files_user": template.get("files_user", ""),
+                "browser_user": template.get("browser_user", ""),
+                "browser_chat": template.get("browser_chat", ""),
+                "erp_user_id": int(template.get("erp_user_id") or 0),
+                "erp_username": template.get("erp_username", ""),
+                "display_name": template.get("display_name", ""),
+            }
+            for username, template in sorted(catalog.items())
+        }}
+        self.profiles_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = self.profiles_path.with_name(self.profiles_path.name + ".tmp")
+        tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        os.chmod(tmp, 0o600)
+        self._backup(self.profiles_path)
+        os.replace(tmp, self.profiles_path)
 
     def _identity_template(self, data: dict, username: str) -> dict | None:
         catalog_entry = self._load_catalog().get(username)
@@ -149,6 +176,9 @@ class TokenStore:
                 "email": template.get("email", ""),
                 "profile": template.get("profile", ""),
                 "tokens": counts.get(username, 0),
+                "erp_user_id": int(template.get("erp_user_id") or 0),
+                "erp_username": template.get("erp_username", ""),
+                "display_name": template.get("display_name", ""),
             }
         for identity in users.values():
             if not isinstance(identity, dict):
@@ -248,6 +278,99 @@ class TokenStore:
             })
         tokens.sort(key=lambda item: (item["created_at"], item["hash_prefix"]), reverse=True)
         return tokens
+
+    @staticmethod
+    def _available_profiles() -> list[str]:
+        names = set()
+        try:
+            names = {
+                entry.pw_name
+                for entry in pwd.getpwall()
+                if re.fullmatch(r"mdiwork\d+", entry.pw_name)
+            }
+        except (KeyError, OSError):
+            names = set()
+        if not names:
+            names = {f"mdiwork{number:02d}" for number in range(1, 13)}
+        return sorted(names, key=lambda name: (int(name[7:]), name))
+
+    def create_profile(self, erp_user_id: int, erp_username: str, email: str, display_name: str) -> dict:
+        erp_username = clean_text(erp_username, 80)
+        email = clean_text(email, 120)
+        display_name = clean_text(display_name, 120) or erp_username
+        if erp_user_id <= 0 or not erp_username:
+            raise ValueError("invalid_employee")
+        lock = self._lock()
+        try:
+            catalog = self._load_catalog()
+            for existing in catalog.values():
+                if int(existing.get("erp_user_id") or 0) == erp_user_id:
+                    raise ValueError("already_linked")
+                if not int(existing.get("erp_user_id") or 0) and str(existing.get("username") or "").lower() == erp_username.lower():
+                    raise ValueError("already_linked")
+            used_profiles = {str(item.get("profile") or "") for item in catalog.values()}
+            chosen_profile = ""
+            for candidate in self._available_profiles():
+                if candidate not in used_profiles:
+                    chosen_profile = candidate
+                    break
+            if not chosen_profile:
+                raise ValueError("no_free_profile")
+            slug = re.sub(r"[^A-Za-z0-9._-]+", "-", erp_username).strip("-").lower() or f"user{erp_user_id}"
+            slug = slug[:48].strip("-") or f"user{erp_user_id}"
+            username = slug
+            suffix = 2
+            while username in catalog:
+                username = f"{slug}-{erp_user_id}" if suffix == 2 and f"{slug}-{erp_user_id}" not in catalog else f"{slug}-{suffix}"
+                username = username[:64].rstrip("-")
+                suffix += 1
+            seed = f"ia-mdi-profile:{chosen_profile}:{username}"
+            owner_id = hashlib.sha256(seed.encode("utf-8")).hexdigest()[:24]
+            browser_chat = str(uuid.uuid5(uuid.NAMESPACE_URL, f"ia-mdi-browser-chat:{username}"))
+            entry = {
+                "username": username,
+                "email": email,
+                "profile": chosen_profile,
+                "files_user": owner_id,
+                "browser_user": owner_id,
+                "browser_chat": browser_chat,
+                "erp_user_id": erp_user_id,
+                "erp_username": erp_username,
+                "display_name": display_name,
+            }
+            catalog[username] = entry
+            self._save_catalog(catalog)
+            return {"ok": True, "profile": {**entry, "tokens": 0}}
+        finally:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+            lock.close()
+
+    def remove_profile(self, username: str) -> dict:
+        username = username.strip()
+        if not re.fullmatch(r"[A-Za-z0-9._-]{1,64}", username):
+            raise ValueError("invalid_username")
+        lock = self._lock()
+        try:
+            catalog = self._load_catalog()
+            if username not in catalog:
+                raise ValueError("unknown_profile")
+            del catalog[username]
+            self._save_catalog(catalog)
+            data = self._load_users()
+            users = data.get("users", {})
+            removed_hashes = [h for h, identity in users.items() if isinstance(identity, dict) and str(identity.get("username") or "") == username]
+            if removed_hashes:
+                self._backup(self.users_path)
+                self._backup(self.tokens_path)
+                for digest in removed_hashes:
+                    users.pop(digest, None)
+                self._save_users(data)
+                for digest in removed_hashes:
+                    self._remove_token_hash(digest)
+            return {"ok": True, "removed": username, "tokens_revoked": len(removed_hashes)}
+        finally:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+            lock.close()
 
     def issue(self, username: str, label: str, issued_by: str) -> dict:
         username = username.strip()
@@ -408,6 +531,15 @@ class Handler(BaseHTTPRequestHandler):
             elif path == "/revoke":
                 hash_value = str(payload.get("hash") or payload.get("hash_prefix") or "")
                 result = self.server.store.revoke(hash_value)
+            elif path == "/profile/create":
+                result = self.server.store.create_profile(
+                    int(payload.get("erp_user_id") or 0),
+                    str(payload.get("erp_username") or ""),
+                    str(payload.get("email") or ""),
+                    str(payload.get("display_name") or ""),
+                )
+            elif path == "/profile/remove":
+                result = self.server.store.remove_profile(str(payload.get("username") or ""))
             else:
                 self.send_json(404, {"ok": False, "error": "not_found"})
                 return

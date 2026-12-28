@@ -52,7 +52,7 @@ out_path = pathlib.Path(sys.argv[2])
 tokens_file = pathlib.Path(sys.argv[3])
 stamp = sys.argv[4]
 
-TEMPLATE_KEYS = ("username", "email", "profile", "files_user", "browser_user", "browser_chat")
+TEMPLATE_KEYS = ("username", "email", "profile", "files_user", "browser_user", "browser_chat", "erp_user_id", "erp_username", "display_name")
 
 
 def is_qa(identity: dict) -> bool:
@@ -100,7 +100,10 @@ def add_identity(identity) -> None:
     username = str(identity.get("username") or "").strip()
     if username in profiles:
         return
-    profiles[username] = {key: str(identity.get(key) or "") for key in TEMPLATE_KEYS}
+    profiles[username] = {
+        **{key: str(identity.get(key) or "") for key in TEMPLATE_KEYS if key != "erp_user_id"},
+        "erp_user_id": int(identity.get("erp_user_id") or 0),
+    }
 
 
 for identity in (current_data.get("users") or {}).values():
@@ -117,13 +120,19 @@ if out_path.exists():
             if isinstance(value, dict):
                 username = str(value.get("username") or key).strip()
                 if username and username not in profiles:
-                    profiles[username] = {k: str(value.get(k) or "") for k in TEMPLATE_KEYS}
+                    profiles[username] = {
+                        **{k: str(value.get(k) or "") for k in TEMPLATE_KEYS if k != "erp_user_id"},
+                        "erp_user_id": int(value.get("erp_user_id") or 0),
+                    }
     elif isinstance(entries, list):
         for value in entries:
             if isinstance(value, dict):
                 username = str(value.get("username") or "").strip()
                 if username and username not in profiles:
-                    profiles[username] = {k: str(value.get(k) or "") for k in TEMPLATE_KEYS}
+                    profiles[username] = {
+                        **{k: str(value.get(k) or "") for k in TEMPLATE_KEYS if k != "erp_user_id"},
+                        "erp_user_id": int(value.get("erp_user_id") or 0),
+                    }
 
 if not profiles:
     raise SystemExit("No profile templates found in mcp-users.json or backups; nothing changed.")
