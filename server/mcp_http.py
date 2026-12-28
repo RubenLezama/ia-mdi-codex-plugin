@@ -27,6 +27,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 TOKEN_FILE = "/etc/ia-mdi-codex-pilot/mcp-http-token"
 USERS_FILE = "/etc/ia-mdi-codex-pilot/mcp-users.json"
+PROFILES_FILE = "/etc/ia-mdi-codex-pilot/mcp-profiles.json"
 MAX_BODY = 131072
 ADMIN_HOST = "127.0.0.1"
 ADMIN_PORT = 18782
@@ -111,6 +112,38 @@ def load_users(path: str):
     if not isinstance(users, dict):
         users = {}
     return users, data.get("legacy_user")
+
+
+def load_profiles(users_file: str):
+    """Load the stable profile catalog so the legacy service token does not
+    depend on at least one personal token staying active."""
+    candidates = []
+    if users_file:
+        candidates.append(os.path.join(os.path.dirname(os.path.abspath(users_file)), "mcp-profiles.json"))
+    candidates.append(PROFILES_FILE)
+    for path in candidates:
+        try:
+            with open(path, "r", encoding="utf-8") as handle:
+                data = json.load(handle)
+        except (OSError, ValueError, UnicodeDecodeError):
+            continue
+        entries = data.get("profiles", data) if isinstance(data, dict) else data
+        profiles = {}
+        if isinstance(entries, dict):
+            pairs = list(entries.items())
+        elif isinstance(entries, list):
+            pairs = [(str(item.get("username") or ""), item) for item in entries if isinstance(item, dict)]
+        else:
+            pairs = []
+        for key, entry in pairs:
+            if not isinstance(entry, dict):
+                continue
+            username = str(entry.get("username") or key).strip()
+            if username:
+                profiles[username] = entry
+        if profiles:
+            return profiles
+    return {}
 
 
 def valid_identity(identity) -> bool:
@@ -250,6 +283,11 @@ class Handler(BaseHTTPRequestHandler):
         if legacy_token and hmac.compare_digest(token, legacy_token):
             for candidate in users.values():
                 if valid_identity(candidate) and candidate.get("username") == legacy_user:
+                    return candidate
+            if legacy_user:
+                catalog = load_profiles(self.server.users_file)
+                candidate = catalog.get(legacy_user)
+                if valid_identity(candidate):
                     return candidate
         return None
 
