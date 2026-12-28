@@ -1,6 +1,6 @@
 # IA MDI · Plugins multi-plataforma
 
-Plugins y conectores de Mar de Impulsos para clientes de IA locales. Conectan el cliente del usuario a los servicios MCP remotos de IA MDI por HTTPS público en `mdi.ideidev.com` (Cloudflare Tunnel):
+Plugins y conectores de Mar de Impulsos para clientes de IA locales. Conectan el cliente del usuario a los servicios MCP remotos de IA MDI por HTTPS público en `mcp.ideidev.com` (Cloudflare Tunnel):
 
 - ImpulsoERP (solo lectura)
 - Google Workspace (Drive, Gmail, Manual Maestro; solo lectura)
@@ -23,19 +23,19 @@ Los paquetes contienen manifiestos, skills y configuración MCP remota. No inclu
 
 | Plataforma | Paquete / configuración | MCP remoto HTTPS | Instrucciones |
 | --- | --- | --- | --- |
-| Codex / ChatGPT desktop | `plugins/ia-mdi` + `.agents/plugins/marketplace.json` | Sí (`mdi.ideidev.com`) | [README](README.md#codex--chatgpt-desktop) |
+| Codex / ChatGPT desktop | `plugins/ia-mdi` + `.agents/plugins/marketplace.json` | Sí (`mcp.ideidev.com`) | [README](README.md#codex--chatgpt-desktop) |
 | ChatGPT web | Marketplace Codex importado por admin | Limitado: skills sí; MCP requiere túnel público/OAuth | [platforms/chatgpt](platforms/chatgpt/README.md) |
-| Claude Code | `plugins/ia-mdi-claude` + `.claude-plugin/marketplace.json` | Sí (`mdi.ideidev.com`) | [platforms/claude](platforms/claude/README.md) |
+| Claude Code | `plugins/ia-mdi-claude` + `.claude-plugin/marketplace.json` | Sí (`mcp.ideidev.com`) | [platforms/claude](platforms/claude/README.md) |
 | claude.ai / Claude Desktop | `plugins/ia-mdi-claude` como ZIP | Limitado: skills sí; MCP requiere endpoint público/OAuth | [platforms/claude](platforms/claude/README.md) |
-| Gemini CLI | `plugins/ia-mdi-gemini` | Sí (`mdi.ideidev.com`) | [platforms/gemini](platforms/gemini/README.md) |
-| Kimi Code CLI | `plugins/ia-mdi-kimi` | Sí (`mdi.ideidev.com`) | [platforms/kimi](platforms/kimi/README.md) |
-| Qwen Code | `plugins/ia-mdi-agent` + `platforms/qwen/settings.example.json` | Sí (`mdi.ideidev.com`) | [platforms/qwen](platforms/qwen/README.md) |
-| GitHub Copilot (VS Code / Copilot CLI) | `plugins/ia-mdi-agent` + `platforms/copilot/mcp-config.json` | Sí (`mdi.ideidev.com`) | [platforms/copilot](platforms/copilot/README.md) |
-| Grok Build (Agents Window / TUI) | `plugins/ia-mdi-grok` + `platforms/grok/config.toml` | Sí (`mdi.ideidev.com`) | [platforms/grok](platforms/grok/README.md) |
+| Gemini CLI | `plugins/ia-mdi-gemini` | Sí (`mcp.ideidev.com`) | [platforms/gemini](platforms/gemini/README.md) |
+| Kimi Code CLI | `plugins/ia-mdi-kimi` | Sí (`mcp.ideidev.com`) | [platforms/kimi](platforms/kimi/README.md) |
+| Qwen Code | `plugins/ia-mdi-agent` + `platforms/qwen/settings.example.json` | Sí (`mcp.ideidev.com`) | [platforms/qwen](platforms/qwen/README.md) |
+| GitHub Copilot (VS Code / Copilot CLI) | `plugins/ia-mdi-agent` + `platforms/copilot/mcp-config.json` | Sí (`mcp.ideidev.com`) | [platforms/copilot](platforms/copilot/README.md) |
+| Grok Build (Agents Window / TUI) | `plugins/ia-mdi-grok` + `platforms/grok/config.toml` | Sí (`mcp.ideidev.com`) | [platforms/grok](platforms/grok/README.md) |
 | Perplexity Computer | `plugins/ia-mdi-agent` + `platforms/perplexity/connectors.json` | Limitado: requiere endpoint público/túnel | [platforms/perplexity](platforms/perplexity/README.md) |
-| OpenCode | `platforms/opencode/opencode.json` + skills | Sí (`mdi.ideidev.com`) | [platforms/opencode](platforms/opencode/README.md) |
+| OpenCode | `platforms/opencode/opencode.json` + skills | Sí (`mcp.ideidev.com`) | [platforms/opencode](platforms/opencode/README.md) |
 
-> Importante: los clientes locales (CLI, IDE, desktop) alcanzan `https://mdi.ideidev.com` por HTTPS sin VPN. Los conectores MCP de apps web/cloud (ChatGPT web, claude.ai, Perplexity Computer, Grok web/API) también alcanzan el endpoint público, aunque algunos proveedores exigen OAuth/SSO en lugar de una API key fija (`IA_MDI_TOKEN`).
+> Importante: los clientes locales (CLI, IDE, desktop) alcanzan `https://mcp.ideidev.com` por HTTPS sin VPN. Los conectores MCP de apps web/cloud (ChatGPT web, claude.ai, Perplexity Computer, Grok web/API) también alcanzan el endpoint público, aunque algunos proveedores exigen OAuth/SSO en lugar de una API key fija (`IA_MDI_TOKEN`).
 
 ## Codex / ChatGPT desktop
 
@@ -170,7 +170,7 @@ Si devuelve `unauthorized`, comprobar la conexión a internet, `IA_MDI_TOKEN` y 
 
 ## Endpoints remotos
 
-Todos los endpoints son HTTPS públicos en `mdi.ideidev.com` (Cloudflare Tunnel) y requieren el token personal como Bearer:
+Todos los endpoints son HTTPS públicos en `mcp.ideidev.com` (Cloudflare Tunnel) y requieren el token personal como Bearer:
 
 | Servidor MCP | Endpoint | Capacidad |
 | --- | --- | --- |

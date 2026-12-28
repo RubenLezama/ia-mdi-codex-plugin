@@ -130,7 +130,7 @@ esac
 
 if command -v curl >/dev/null 2>&1; then
   HTTP_CODE="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 \
-    -X POST "https://mdi.ideidev.com/fixture/mcp" \
+    -X POST "https://mcp.ideidev.com/fixture/mcp" \
     -H "Content-Type: application/json" \
     -H "Accept: application/json, text/event-stream" \
     -H "Authorization: Bearer $TOKEN" \

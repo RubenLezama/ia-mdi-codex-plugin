@@ -40,6 +40,6 @@ Probar:
 Llama a confirmar_fixture de mdi_fixture con valor sentinela-mdi y muéstrame el comprobante.
 ```
 
-Requisitos: conexión a internet y `IA_MDI_TOKEN` configurado. La extensión conecta directamente los 7 servidores MCP por HTTPS público a `https://mdi.ideidev.com`.
+Requisitos: conexión a internet y `IA_MDI_TOKEN` configurado. La extensión conecta directamente los 7 servidores MCP por HTTPS público a `https://mcp.ideidev.com`.
 
 Nota: esta integración es para **Gemini CLI**; la app web Gemini no lee extensiones locales.

@@ -1,6 +1,6 @@
 {
   "name": "ia-mdi",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "IA MDI para Gemini CLI: ImpulsoERP, Google Workspace, Calendar, correo, archivos y navegador.",
   "contextFileName": "GEMINI.md",
   "settings": [
@@ -13,7 +13,7 @@
   ],
   "mcpServers": {
     "mdi_fixture": {
-      "httpUrl": "https://mdi.ideidev.com/fixture/mcp",
+      "httpUrl": "https://mcp.ideidev.com/fixture/mcp",
       "headers": {
         "Authorization": "Bearer ${IA_MDI_TOKEN}"
       },
@@ -21,7 +21,7 @@
       "timeout": 20000
     },
     "mdi_erp": {
-      "httpUrl": "https://mdi.ideidev.com/erp/mcp",
+      "httpUrl": "https://mcp.ideidev.com/erp/mcp",
       "headers": {
         "Authorization": "Bearer ${IA_MDI_TOKEN}"
       },
@@ -29,7 +29,7 @@
       "timeout": 55000
     },
     "mdi_google": {
-      "httpUrl": "https://mdi.ideidev.com/google/mcp",
+      "httpUrl": "https://mcp.ideidev.com/google/mcp",
       "headers": {
         "Authorization": "Bearer ${IA_MDI_TOKEN}"
       },
@@ -37,7 +37,7 @@
       "timeout": 65000
     },
     "mdi_calendar": {
-      "httpUrl": "https://mdi.ideidev.com/calendar/mcp",
+      "httpUrl": "https://mcp.ideidev.com/calendar/mcp",
       "headers": {
         "Authorization": "Bearer ${IA_MDI_TOKEN}"
       },
@@ -50,7 +50,7 @@
       "timeout": 180000
     },
     "mdi_mail": {
-      "httpUrl": "https://mdi.ideidev.com/mail/mcp",
+      "httpUrl": "https://mcp.ideidev.com/mail/mcp",
       "headers": {
         "Authorization": "Bearer ${IA_MDI_TOKEN}"
       },
@@ -58,7 +58,7 @@
       "timeout": 95000
     },
     "mdi_archivos": {
-      "httpUrl": "https://mdi.ideidev.com/files/mcp",
+      "httpUrl": "https://mcp.ideidev.com/files/mcp",
       "headers": {
         "Authorization": "Bearer ${IA_MDI_TOKEN}"
       },
@@ -66,7 +66,7 @@
       "timeout": 95000
     },
     "mdi_navegador": {
-      "httpUrl": "https://mdi.ideidev.com/browser/mcp",
+      "httpUrl": "https://mcp.ideidev.com/browser/mcp",
       "headers": {
         "Authorization": "Bearer ${IA_MDI_TOKEN}"
       },

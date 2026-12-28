@@ -2,7 +2,7 @@
   "mcpServers": {
     "mdi_fixture": {
       "type": "http",
-      "url": "https://mdi.ideidev.com/fixture/mcp",
+      "url": "https://mcp.ideidev.com/fixture/mcp",
       "headers": {
         "Authorization": "Bearer ${IA_MDI_TOKEN}"
       },
@@ -10,7 +10,7 @@
     },
     "mdi_erp": {
       "type": "http",
-      "url": "https://mdi.ideidev.com/erp/mcp",
+      "url": "https://mcp.ideidev.com/erp/mcp",
       "headers": {
         "Authorization": "Bearer ${IA_MDI_TOKEN}"
       },
@@ -18,7 +18,7 @@
     },
     "mdi_google": {
       "type": "http",
-      "url": "https://mdi.ideidev.com/google/mcp",
+      "url": "https://mcp.ideidev.com/google/mcp",
       "headers": {
         "Authorization": "Bearer ${IA_MDI_TOKEN}"
       },
@@ -26,7 +26,7 @@
     },
     "mdi_calendar": {
       "type": "http",
-      "url": "https://mdi.ideidev.com/calendar/mcp",
+      "url": "https://mcp.ideidev.com/calendar/mcp",
       "headers": {
         "Authorization": "Bearer ${IA_MDI_TOKEN}"
       },
@@ -39,7 +39,7 @@
     },
     "mdi_mail": {
       "type": "http",
-      "url": "https://mdi.ideidev.com/mail/mcp",
+      "url": "https://mcp.ideidev.com/mail/mcp",
       "headers": {
         "Authorization": "Bearer ${IA_MDI_TOKEN}"
       },
@@ -47,7 +47,7 @@
     },
     "mdi_archivos": {
       "type": "http",
-      "url": "https://mdi.ideidev.com/files/mcp",
+      "url": "https://mcp.ideidev.com/files/mcp",
       "headers": {
         "Authorization": "Bearer ${IA_MDI_TOKEN}"
       },
@@ -55,7 +55,7 @@
     },
     "mdi_navegador": {
       "type": "http",
-      "url": "https://mdi.ideidev.com/browser/mcp",
+      "url": "https://mcp.ideidev.com/browser/mcp",
       "headers": {
         "Authorization": "Bearer ${IA_MDI_TOKEN}"
       },

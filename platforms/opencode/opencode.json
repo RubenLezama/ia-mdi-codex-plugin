@@ -4,7 +4,7 @@
     "servers": {
       "mdi_fixture": {
         "type": "remote",
-        "url": "https://mdi.ideidev.com/fixture/mcp",
+        "url": "https://mcp.ideidev.com/fixture/mcp",
         "oauth": false,
         "protocol": "legacy",
         "codemode": false,
@@ -14,7 +14,7 @@
       },
       "mdi_erp": {
         "type": "remote",
-        "url": "https://mdi.ideidev.com/erp/mcp",
+        "url": "https://mcp.ideidev.com/erp/mcp",
         "oauth": false,
         "protocol": "legacy",
         "codemode": false,
@@ -24,7 +24,7 @@
       },
       "mdi_google": {
         "type": "remote",
-        "url": "https://mdi.ideidev.com/google/mcp",
+        "url": "https://mcp.ideidev.com/google/mcp",
         "oauth": false,
         "protocol": "legacy",
         "codemode": false,
@@ -34,7 +34,7 @@
       },
       "mdi_calendar": {
         "type": "remote",
-        "url": "https://mdi.ideidev.com/calendar/mcp",
+        "url": "https://mcp.ideidev.com/calendar/mcp",
         "oauth": false,
         "protocol": "legacy",
         "codemode": false,
@@ -44,7 +44,7 @@
       },
       "mdi_mail": {
         "type": "remote",
-        "url": "https://mdi.ideidev.com/mail/mcp",
+        "url": "https://mcp.ideidev.com/mail/mcp",
         "oauth": false,
         "protocol": "legacy",
         "codemode": false,
@@ -54,7 +54,7 @@
       },
       "mdi_archivos": {
         "type": "remote",
-        "url": "https://mdi.ideidev.com/files/mcp",
+        "url": "https://mcp.ideidev.com/files/mcp",
         "oauth": false,
         "protocol": "legacy",
         "codemode": false,
@@ -64,7 +64,7 @@
       },
       "mdi_navegador": {
         "type": "remote",
-        "url": "https://mdi.ideidev.com/browser/mcp",
+        "url": "https://mcp.ideidev.com/browser/mcp",
         "oauth": false,
         "protocol": "legacy",
         "codemode": false,

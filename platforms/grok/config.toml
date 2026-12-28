@@ -2,29 +2,29 @@
 # Requiere IA_MDI_TOKEN en el entorno.
 
 [mcp_servers.mdi_fixture]
-url = "https://mdi.ideidev.com/fixture/mcp"
+url = "https://mcp.ideidev.com/fixture/mcp"
 headers = { Authorization = "Bearer ${IA_MDI_TOKEN}" }
 
 [mcp_servers.mdi_erp]
-url = "https://mdi.ideidev.com/erp/mcp"
+url = "https://mcp.ideidev.com/erp/mcp"
 headers = { Authorization = "Bearer ${IA_MDI_TOKEN}" }
 
 [mcp_servers.mdi_google]
-url = "https://mdi.ideidev.com/google/mcp"
+url = "https://mcp.ideidev.com/google/mcp"
 headers = { Authorization = "Bearer ${IA_MDI_TOKEN}" }
 
 [mcp_servers.mdi_calendar]
-url = "https://mdi.ideidev.com/calendar/mcp"
+url = "https://mcp.ideidev.com/calendar/mcp"
 headers = { Authorization = "Bearer ${IA_MDI_TOKEN}" }
 
 [mcp_servers.mdi_mail]
-url = "https://mdi.ideidev.com/mail/mcp"
+url = "https://mcp.ideidev.com/mail/mcp"
 headers = { Authorization = "Bearer ${IA_MDI_TOKEN}" }
 
 [mcp_servers.mdi_archivos]
-url = "https://mdi.ideidev.com/files/mcp"
+url = "https://mcp.ideidev.com/files/mcp"
 headers = { Authorization = "Bearer ${IA_MDI_TOKEN}" }
 
 [mcp_servers.mdi_navegador]
-url = "https://mdi.ideidev.com/browser/mcp"
+url = "https://mcp.ideidev.com/browser/mcp"
 headers = { Authorization = "Bearer ${IA_MDI_TOKEN}" }

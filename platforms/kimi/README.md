@@ -41,6 +41,6 @@ Probar:
 Llama a confirmar_fixture de mdi_fixture con valor sentinela-mdi y muéstrame el comprobante.
 ```
 
-Requisitos: conexión a internet. El plugin usa `IA_MDI_TOKEN` para autenticar los 7 servidores MCP en `https://mdi.ideidev.com`.
+Requisitos: conexión a internet. El plugin usa `IA_MDI_TOKEN` para autenticar los 7 servidores MCP en `https://mcp.ideidev.com`.
 
 La app web de Kimi no es Kimi Code CLI; esta integración cubre el cliente local Kimi Code CLI.

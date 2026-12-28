@@ -89,7 +89,7 @@ try {
         "Authorization" = "Bearer $Token"
         "Accept" = "application/json, text/event-stream"
     }
-    $resp = Invoke-WebRequest -Uri "https://mdi.ideidev.com/fixture/mcp" -Method Post -ContentType "application/json" -Headers $headers -Body $body -TimeoutSec 15 -UseBasicParsing
+    $resp = Invoke-WebRequest -Uri "https://mcp.ideidev.com/fixture/mcp" -Method Post -ContentType "application/json" -Headers $headers -Body $body -TimeoutSec 15 -UseBasicParsing
     if ($resp.StatusCode -ne 200) { throw "HTTP $($resp.StatusCode)" }
     Write-Host "Token validated against IA MDI."
 } catch {

@@ -27,7 +27,7 @@ O desde Perplexity CLI:
 
 ```bash
 perplexity computer connectors create "IA MDI ERP" \
-  --url https://mdi.ideidev.com/erp/mcp \
+  --url https://mcp.ideidev.com/erp/mcp \
   --transport streamable-http \
   --auth api-key
 ```
@@ -36,4 +36,4 @@ La CLI pide la API key sin mostrarla; pegar `IA_MDI_TOKEN`. Repetir para los 7 e
 
 ## Limitación de red
 
-Los conectores remotos de Perplexity se ejecutan desde su nube y usan el endpoint HTTPS público `https://mdi.ideidev.com`; la autenticación debe usar API key compatible o el flujo OAuth que exija Perplexity.
+Los conectores remotos de Perplexity se ejecutan desde su nube y usan el endpoint HTTPS público `https://mcp.ideidev.com`; la autenticación debe usar API key compatible o el flujo OAuth que exija Perplexity.

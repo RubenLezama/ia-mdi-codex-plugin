@@ -1,6 +1,6 @@
 {
   "name": "ia-mdi",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "IA MDI para Kimi Code CLI: ImpulsoERP, Google Workspace, Calendar, correo, archivos y navegador.",
   "author": {
     "name": "Mar de Impulsos"
@@ -17,28 +17,28 @@
   },
   "mcpServers": {
     "mdi_fixture": {
-      "url": "https://mdi.ideidev.com/fixture/mcp",
+      "url": "https://mcp.ideidev.com/fixture/mcp",
       "bearerTokenEnvVar": "IA_MDI_TOKEN",
       "enabledTools": ["confirmar_fixture"],
       "startupTimeoutMs": 15000,
       "toolTimeoutMs": 20000
     },
     "mdi_erp": {
-      "url": "https://mdi.ideidev.com/erp/mcp",
+      "url": "https://mcp.ideidev.com/erp/mcp",
       "bearerTokenEnvVar": "IA_MDI_TOKEN",
       "enabledTools": ["erp_catalogo", "erp_consultar", "erp_pedidos_sin_asignar"],
       "startupTimeoutMs": 15000,
       "toolTimeoutMs": 55000
     },
     "mdi_google": {
-      "url": "https://mdi.ideidev.com/google/mcp",
+      "url": "https://mcp.ideidev.com/google/mcp",
       "bearerTokenEnvVar": "IA_MDI_TOKEN",
       "enabledTools": ["consultar_google"],
       "startupTimeoutMs": 15000,
       "toolTimeoutMs": 65000
     },
     "mdi_calendar": {
-      "url": "https://mdi.ideidev.com/calendar/mcp",
+      "url": "https://mcp.ideidev.com/calendar/mcp",
       "bearerTokenEnvVar": "IA_MDI_TOKEN",
       "enabledTools": [
         "calendarios_listar",
@@ -50,21 +50,21 @@
       "toolTimeoutMs": 180000
     },
     "mdi_mail": {
-      "url": "https://mdi.ideidev.com/mail/mcp",
+      "url": "https://mcp.ideidev.com/mail/mcp",
       "bearerTokenEnvVar": "IA_MDI_TOKEN",
       "enabledTools": ["enviar_correo", "responder_correo"],
       "startupTimeoutMs": 15000,
       "toolTimeoutMs": 95000
     },
     "mdi_archivos": {
-      "url": "https://mdi.ideidev.com/files/mcp",
+      "url": "https://mcp.ideidev.com/files/mcp",
       "bearerTokenEnvVar": "IA_MDI_TOKEN",
       "enabledTools": ["crear_archivos", "crear_imagen"],
       "startupTimeoutMs": 15000,
       "toolTimeoutMs": 95000
     },
     "mdi_navegador": {
-      "url": "https://mdi.ideidev.com/browser/mcp",
+      "url": "https://mcp.ideidev.com/browser/mcp",
       "bearerTokenEnvVar": "IA_MDI_TOKEN",
       "enabledTools": [
         "abrir_paginas_del_chat",

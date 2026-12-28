@@ -33,6 +33,6 @@ claude mcp list
 
 ## claude.ai / Claude Desktop
 
-Se puede subir `plugins/ia-mdi-claude` como ZIP desde **Customize → Plugins → Add → Upload plugin**. Las skills se cargan, pero los conectores MCP de claude.ai/Desktop se ejecutan desde la infraestructura de Anthropic: necesitan endpoint público y autenticación compatible (OAuth o cabecera estática configurada en el conector). El endpoint público `https://mdi.ideidev.com` ya está disponible por HTTPS; si el conector exige OAuth, configurar autenticación compatible.
+Se puede subir `plugins/ia-mdi-claude` como ZIP desde **Customize → Plugins → Add → Upload plugin**. Las skills se cargan, pero los conectores MCP de claude.ai/Desktop se ejecutan desde la infraestructura de Anthropic: necesitan endpoint público y autenticación compatible (OAuth o cabecera estática configurada en el conector). El endpoint público `https://mcp.ideidev.com` ya está disponible por HTTPS; si el conector exige OAuth, configurar autenticación compatible.
 
 Para uso completo con `IA_MDI_TOKEN`, usar **Claude Code** en el equipo con conexión a internet.
