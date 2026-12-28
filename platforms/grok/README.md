@@ -1,6 +1,6 @@
 # Grok Build
 
-Soporte local para **Grok Build** (Agents Window y Terminal UI), que puede alcanzar Tailscale y leer `IA_MDI_TOKEN`.
+Soporte local para **Grok Build** (Agents Window y Terminal UI), que puede alcanzar `https://mdi.ideidev.com` y leer `IA_MDI_TOKEN`.
 
 ## Grok Build Agents Window
 
@@ -44,4 +44,4 @@ Llama a confirmar_fixture de mdi_fixture con valor sentinela-mdi y muéstrame el
 
 ## Limitaciones
 
-La API/web de xAI (Grok en la nube) no puede alcanzar `mcp-host.invalid` sin túnel público. Para uso con el endpoint privado Tailscale, usar Grok Build local.
+El endpoint HTTPS público `https://mdi.ideidev.com` está disponible para Grok Build local; para conectores cloud de xAI, verificar si admiten API key fija u OAuth.

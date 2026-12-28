@@ -40,6 +40,6 @@ Probar:
 Llama a confirmar_fixture de mdi_fixture con valor sentinela-mdi y muéstrame el comprobante.
 ```
 
-Requisitos: Tailscale conectado al tailnet de la empresa y `IA_MDI_TOKEN` configurado. La extensión conecta directamente los 7 servidores MCP por HTTPS a `mcp-host.invalid:8447`.
+Requisitos: conexión a internet y `IA_MDI_TOKEN` configurado. La extensión conecta directamente los 7 servidores MCP por HTTPS público a `https://mdi.ideidev.com`.
 
-Nota: la app web Gemini no lee extensiones locales ni alcanza el host Tailscale privado; esta integración es para **Gemini CLI** en el equipo conectado al tailnet.
+Nota: esta integración es para **Gemini CLI**; la app web Gemini no lee extensiones locales.

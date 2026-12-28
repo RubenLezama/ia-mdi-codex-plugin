@@ -35,4 +35,4 @@ Probar en OpenCode:
 Llama a confirmar_fixture de mdi_fixture con valor sentinela-mdi y muéstrame el comprobante.
 ```
 
-Requisitos: Tailscale conectado al tailnet de la empresa y `IA_MDI_TOKEN` exportado en el entorno donde arranca OpenCode.
+Requisitos: conexión a internet y `IA_MDI_TOKEN` exportado en el entorno donde arranca OpenCode.

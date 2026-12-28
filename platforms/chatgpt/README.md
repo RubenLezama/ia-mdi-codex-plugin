@@ -42,6 +42,6 @@ codex plugin marketplace add RubenLezama/ia-mdi-codex-plugin --ref main
 codex plugin add ia-mdi@mar-de-impulsos
 ```
 
-In the ChatGPT desktop / Codex app: **Plugins** → install `IA MDI` from the local marketplace or from GitHub (`RubenLezama/ia-mdi-codex-plugin`). MCP tools use the local token and reach `mcp-host.invalid` while Tailscale is connected.
+In the ChatGPT desktop / Codex app: **Plugins** → install `IA MDI` from the local marketplace or from GitHub (`RubenLezama/ia-mdi-codex-plugin`). MCP tools use the local token and reach `https://mdi.ideidev.com`; Tailscale is not required.
 
-> If the GitHub repository is private, the user's GitHub account or Codex client must have access to it, or the release installer asset can be distributed internally.
+> The GitHub repository and release assets are public; no GitHub account is required.

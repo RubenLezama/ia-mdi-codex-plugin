@@ -1,6 +1,6 @@
 # IA MDI · Plugins multi-plataforma
 
-Plugins y conectores de Mar de Impulsos para clientes de IA locales. Conectan el cliente del usuario a los servicios MCP remotos de IA MDI por HTTPS a través de Tailscale:
+Plugins y conectores de Mar de Impulsos para clientes de IA locales. Conectan el cliente del usuario a los servicios MCP remotos de IA MDI por HTTPS público en `mdi.ideidev.com` (Cloudflare Tunnel):
 
 - ImpulsoERP (solo lectura)
 - Google Workspace (Drive, Gmail, Manual Maestro; solo lectura)
@@ -15,27 +15,27 @@ Los paquetes contienen manifiestos, skills y configuración MCP remota. No inclu
 ## Requisitos
 
 1. Cliente compatible instalado (Codex/ChatGPT desktop, Claude Code, Gemini CLI, Kimi Code CLI, Qwen Code, GitHub Copilot local, Grok Build u OpenCode).
-2. Tailscale instalado, conectado e iniciado sesión en el tailnet de la empresa para alcanzar `mcp-host.invalid`.
+2. Conexión a internet y un `IA_MDI_TOKEN` personal emitido desde el ERP (no hace falta Tailscale para Codex/ChatGPT escritorio).
 3. A personal `IA_MDI_TOKEN` generated in Impulsos ERP → **Trabajo → Tokens IA MDI** (or issued by an administrator).
-4. Access to the GitHub repository `RubenLezama/ia-mdi-codex-plugin` (or a local checkout).
+4. Acceso al repositorio público de GitHub `RubenLezama/ia-mdi-codex-plugin` (o un checkout local).
 
 ## Matriz de plataformas
 
-| Plataforma | Paquete / configuración | MCP local con Tailscale | Instrucciones |
+| Plataforma | Paquete / configuración | MCP remoto HTTPS | Instrucciones |
 | --- | --- | --- | --- |
-| Codex / ChatGPT desktop | `plugins/ia-mdi` + `.agents/plugins/marketplace.json` | Sí | [README](README.md#codex--chatgpt-desktop) |
+| Codex / ChatGPT desktop | `plugins/ia-mdi` + `.agents/plugins/marketplace.json` | Sí (`mdi.ideidev.com`) | [README](README.md#codex--chatgpt-desktop) |
 | ChatGPT web | Marketplace Codex importado por admin | Limitado: skills sí; MCP requiere túnel público/OAuth | [platforms/chatgpt](platforms/chatgpt/README.md) |
-| Claude Code | `plugins/ia-mdi-claude` + `.claude-plugin/marketplace.json` | Sí | [platforms/claude](platforms/claude/README.md) |
+| Claude Code | `plugins/ia-mdi-claude` + `.claude-plugin/marketplace.json` | Sí (`mdi.ideidev.com`) | [platforms/claude](platforms/claude/README.md) |
 | claude.ai / Claude Desktop | `plugins/ia-mdi-claude` como ZIP | Limitado: skills sí; MCP requiere endpoint público/OAuth | [platforms/claude](platforms/claude/README.md) |
-| Gemini CLI | `plugins/ia-mdi-gemini` | Sí | [platforms/gemini](platforms/gemini/README.md) |
-| Kimi Code CLI | `plugins/ia-mdi-kimi` | Sí | [platforms/kimi](platforms/kimi/README.md) |
-| Qwen Code | `plugins/ia-mdi-agent` + `platforms/qwen/settings.example.json` | Sí | [platforms/qwen](platforms/qwen/README.md) |
-| GitHub Copilot (VS Code / Copilot CLI) | `plugins/ia-mdi-agent` + `platforms/copilot/mcp-config.json` | Sí | [platforms/copilot](platforms/copilot/README.md) |
-| Grok Build (Agents Window / TUI) | `plugins/ia-mdi-grok` + `platforms/grok/config.toml` | Sí | [platforms/grok](platforms/grok/README.md) |
+| Gemini CLI | `plugins/ia-mdi-gemini` | Sí (`mdi.ideidev.com`) | [platforms/gemini](platforms/gemini/README.md) |
+| Kimi Code CLI | `plugins/ia-mdi-kimi` | Sí (`mdi.ideidev.com`) | [platforms/kimi](platforms/kimi/README.md) |
+| Qwen Code | `plugins/ia-mdi-agent` + `platforms/qwen/settings.example.json` | Sí (`mdi.ideidev.com`) | [platforms/qwen](platforms/qwen/README.md) |
+| GitHub Copilot (VS Code / Copilot CLI) | `plugins/ia-mdi-agent` + `platforms/copilot/mcp-config.json` | Sí (`mdi.ideidev.com`) | [platforms/copilot](platforms/copilot/README.md) |
+| Grok Build (Agents Window / TUI) | `plugins/ia-mdi-grok` + `platforms/grok/config.toml` | Sí (`mdi.ideidev.com`) | [platforms/grok](platforms/grok/README.md) |
 | Perplexity Computer | `plugins/ia-mdi-agent` + `platforms/perplexity/connectors.json` | Limitado: requiere endpoint público/túnel | [platforms/perplexity](platforms/perplexity/README.md) |
-| OpenCode | `platforms/opencode/opencode.json` + skills | Sí | [platforms/opencode](platforms/opencode/README.md) |
+| OpenCode | `platforms/opencode/opencode.json` + skills | Sí (`mdi.ideidev.com`) | [platforms/opencode](platforms/opencode/README.md) |
 
-> Importante: los clientes locales (CLI, IDE, desktop) se ejecutan en el equipo conectado a Tailscale y alcanzan `mcp-host.invalid`. Los conectores MCP de apps web/cloud (ChatGPT web, claude.ai, Perplexity Computer, Grok web/API) se ejecutan desde la nube del proveedor y **no alcanzan hosts privados de Tailscale** sin un túnel público o Secure MCP Tunnel. Además, algunos conectores cloud no admiten API key fija (`IA_MDI_TOKEN`).
+> Importante: los clientes locales (CLI, IDE, desktop) alcanzan `https://mdi.ideidev.com` por HTTPS sin VPN. Los conectores MCP de apps web/cloud (ChatGPT web, claude.ai, Perplexity Computer, Grok web/API) también alcanzan el endpoint público, aunque algunos proveedores exigen OAuth/SSO en lugar de una API key fija (`IA_MDI_TOKEN`).
 
 ## Codex / ChatGPT desktop
 
@@ -72,7 +72,7 @@ Invoke-WebRequest -Uri "https://github.com/RubenLezama/ia-mdi-codex-plugin/relea
 powershell -ExecutionPolicy Bypass -File "$env:TEMP\install-codex.ps1"
 ```
 
-If the repository is private, the user's GitHub account (or their Codex client) needs access to it, or the installer asset can be shared internally. The installer never prints the token.
+The repository and release assets are public, so Codex can download the installer and plugin without a GitHub account. The installer never prints the token.
 
 What the installer does:
 
@@ -158,7 +158,7 @@ Llama a confirmar_fixture de mdi_fixture con valor sentinela-mdi y muéstrame el
    - `calendarios_listar`.
 5. O invocar la skill `comprobar-ia-mdi`.
 
-Si devuelve `unauthorized`, comprobar Tailscale, `IA_MDI_TOKEN` y reinicio del cliente.
+Si devuelve `unauthorized`, comprobar la conexión a internet, `IA_MDI_TOKEN` y reinicio del cliente.
 
 ## Permisos y seguridad
 
@@ -170,7 +170,7 @@ Si devuelve `unauthorized`, comprobar Tailscale, `IA_MDI_TOKEN` y reinicio del c
 
 ## Endpoints remotos
 
-Todos los endpoints son HTTPS en el host privado de Tailscale `mcp-host.invalid:8447` y requieren el token personal como Bearer:
+Todos los endpoints son HTTPS públicos en `mdi.ideidev.com` (Cloudflare Tunnel) y requieren el token personal como Bearer:
 
 | Servidor MCP | Endpoint | Capacidad |
 | --- | --- | --- |

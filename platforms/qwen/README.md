@@ -39,4 +39,4 @@ Probar:
 Llama a confirmar_fixture de mdi_fixture con valor sentinela-mdi y muéstrame el comprobante.
 ```
 
-Requisitos: Tailscale conectado al tailnet de la empresa.
+Requisitos: conexión a internet y `IA_MDI_TOKEN` configurado.

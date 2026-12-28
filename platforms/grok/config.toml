@@ -2,29 +2,29 @@
 # Requiere IA_MDI_TOKEN en el entorno.
 
 [mcp_servers.mdi_fixture]
-url = "https://mcp-host.invalid:8447/fixture/mcp"
+url = "https://mdi.ideidev.com/fixture/mcp"
 headers = { Authorization = "Bearer ${IA_MDI_TOKEN}" }
 
 [mcp_servers.mdi_erp]
-url = "https://mcp-host.invalid:8447/erp/mcp"
+url = "https://mdi.ideidev.com/erp/mcp"
 headers = { Authorization = "Bearer ${IA_MDI_TOKEN}" }
 
 [mcp_servers.mdi_google]
-url = "https://mcp-host.invalid:8447/google/mcp"
+url = "https://mdi.ideidev.com/google/mcp"
 headers = { Authorization = "Bearer ${IA_MDI_TOKEN}" }
 
 [mcp_servers.mdi_calendar]
-url = "https://mcp-host.invalid:8447/calendar/mcp"
+url = "https://mdi.ideidev.com/calendar/mcp"
 headers = { Authorization = "Bearer ${IA_MDI_TOKEN}" }
 
 [mcp_servers.mdi_mail]
-url = "https://mcp-host.invalid:8447/mail/mcp"
+url = "https://mdi.ideidev.com/mail/mcp"
 headers = { Authorization = "Bearer ${IA_MDI_TOKEN}" }
 
 [mcp_servers.mdi_archivos]
-url = "https://mcp-host.invalid:8447/files/mcp"
+url = "https://mdi.ideidev.com/files/mcp"
 headers = { Authorization = "Bearer ${IA_MDI_TOKEN}" }
 
 [mcp_servers.mdi_navegador]
-url = "https://mcp-host.invalid:8447/browser/mcp"
+url = "https://mdi.ideidev.com/browser/mcp"
 headers = { Authorization = "Bearer ${IA_MDI_TOKEN}" }

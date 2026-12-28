@@ -1,6 +1,6 @@
 {
   "name": "ia-mdi",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "IA MDI para Gemini CLI: ImpulsoERP, Google Workspace, Calendar, correo, archivos y navegador.",
   "contextFileName": "GEMINI.md",
   "settings": [
@@ -13,7 +13,7 @@
   ],
   "mcpServers": {
     "mdi_fixture": {
-      "httpUrl": "https://mcp-host.invalid:8447/fixture/mcp",
+      "httpUrl": "https://mdi.ideidev.com/fixture/mcp",
       "headers": {
         "Authorization": "Bearer ${IA_MDI_TOKEN}"
       },
@@ -21,7 +21,7 @@
       "timeout": 20000
     },
     "mdi_erp": {
-      "httpUrl": "https://mcp-host.invalid:8447/erp/mcp",
+      "httpUrl": "https://mdi.ideidev.com/erp/mcp",
       "headers": {
         "Authorization": "Bearer ${IA_MDI_TOKEN}"
       },
@@ -29,7 +29,7 @@
       "timeout": 55000
     },
     "mdi_google": {
-      "httpUrl": "https://mcp-host.invalid:8447/google/mcp",
+      "httpUrl": "https://mdi.ideidev.com/google/mcp",
       "headers": {
         "Authorization": "Bearer ${IA_MDI_TOKEN}"
       },
@@ -37,7 +37,7 @@
       "timeout": 65000
     },
     "mdi_calendar": {
-      "httpUrl": "https://mcp-host.invalid:8447/calendar/mcp",
+      "httpUrl": "https://mdi.ideidev.com/calendar/mcp",
       "headers": {
         "Authorization": "Bearer ${IA_MDI_TOKEN}"
       },
@@ -50,7 +50,7 @@
       "timeout": 180000
     },
     "mdi_mail": {
-      "httpUrl": "https://mcp-host.invalid:8447/mail/mcp",
+      "httpUrl": "https://mdi.ideidev.com/mail/mcp",
       "headers": {
         "Authorization": "Bearer ${IA_MDI_TOKEN}"
       },
@@ -58,7 +58,7 @@
       "timeout": 95000
     },
     "mdi_archivos": {
-      "httpUrl": "https://mcp-host.invalid:8447/files/mcp",
+      "httpUrl": "https://mdi.ideidev.com/files/mcp",
       "headers": {
         "Authorization": "Bearer ${IA_MDI_TOKEN}"
       },
@@ -66,7 +66,7 @@
       "timeout": 95000
     },
     "mdi_navegador": {
-      "httpUrl": "https://mcp-host.invalid:8447/browser/mcp",
+      "httpUrl": "https://mdi.ideidev.com/browser/mcp",
       "headers": {
         "Authorization": "Bearer ${IA_MDI_TOKEN}"
       },

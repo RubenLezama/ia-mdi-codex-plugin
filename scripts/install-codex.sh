@@ -130,13 +130,13 @@ esac
 
 if command -v curl >/dev/null 2>&1; then
   HTTP_CODE="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 \
-    -X POST "https://mcp-host.invalid:8447/fixture/mcp" \
+    -X POST "https://mdi.ideidev.com/fixture/mcp" \
     -H "Content-Type: application/json" \
     -H "Accept: application/json, text/event-stream" \
     -H "Authorization: Bearer $TOKEN" \
     --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"ia-mdi-installer","version":"1.0"}}}' || true)"
   if [ "$HTTP_CODE" != "200" ]; then
-    fail "The IA MDI server rejected the token (HTTP ${HTTP_CODE:-000}). Check Tailscale and the token, then try again."
+    fail "The IA MDI server rejected the token (HTTP ${HTTP_CODE:-000}). Check your internet connection and the token, then try again."
   fi
   echo "Token validated against IA MDI."
 else

@@ -27,7 +27,7 @@ O desde Perplexity CLI:
 
 ```bash
 perplexity computer connectors create "IA MDI ERP" \
-  --url https://mcp-host.invalid:8447/erp/mcp \
+  --url https://mdi.ideidev.com/erp/mcp \
   --transport streamable-http \
   --auth api-key
 ```
@@ -36,4 +36,4 @@ La CLI pide la API key sin mostrarla; pegar `IA_MDI_TOKEN`. Repetir para los 7 e
 
 ## Limitación de red
 
-Los conectores remotos de Perplexity se ejecutan desde su nube y exigen HTTPS público. No alcanzan `mcp-host.invalid` (Tailscale privado) sin un túnel público o un endpoint expuesto con TLS. Si no hay túnel, Perplexity solo podrá usar las skills; para MCP completo con Tailscale usar un cliente local (Claude Code, Gemini CLI, Kimi Code, Qwen Code, Copilot local, Grok Build u OpenCode).
+Los conectores remotos de Perplexity se ejecutan desde su nube y usan el endpoint HTTPS público `https://mdi.ideidev.com`; la autenticación debe usar API key compatible o el flujo OAuth que exija Perplexity.

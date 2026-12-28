@@ -17,7 +17,7 @@ Al activar el plugin, Claude Code pide el **IA MDI token** (configuración sensi
 claude --plugin-dir $HOME/ia-mdi-codex-plugin/plugins/ia-mdi-claude
 ```
 
-Requisitos: Tailscale conectado al tailnet de la empresa y token personal emitido por el administrador.
+Requisitos: conexión a internet y token personal emitido/generado desde el ERP.
 
 Probar en Claude Code:
 
@@ -33,6 +33,6 @@ claude mcp list
 
 ## claude.ai / Claude Desktop
 
-Se puede subir `plugins/ia-mdi-claude` como ZIP desde **Customize → Plugins → Add → Upload plugin**. Las skills se cargan, pero los conectores MCP de claude.ai/Desktop se ejecutan desde la infraestructura de Anthropic: necesitan endpoint público y autenticación compatible (OAuth o cabecera estática configurada en el conector). El host Tailscale privado no es alcanzable desde la nube sin túnel.
+Se puede subir `plugins/ia-mdi-claude` como ZIP desde **Customize → Plugins → Add → Upload plugin**. Las skills se cargan, pero los conectores MCP de claude.ai/Desktop se ejecutan desde la infraestructura de Anthropic: necesitan endpoint público y autenticación compatible (OAuth o cabecera estática configurada en el conector). El endpoint público `https://mdi.ideidev.com` ya está disponible por HTTPS; si el conector exige OAuth, configurar autenticación compatible.
 
-Para uso completo con Tailscale y `IA_MDI_TOKEN`, usar **Claude Code** en el equipo conectado al tailnet.
+Para uso completo con `IA_MDI_TOKEN`, usar **Claude Code** en el equipo con conexión a internet.

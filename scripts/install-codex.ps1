@@ -89,11 +89,11 @@ try {
         "Authorization" = "Bearer $Token"
         "Accept" = "application/json, text/event-stream"
     }
-    $resp = Invoke-WebRequest -Uri "https://mcp-host.invalid:8447/fixture/mcp" -Method Post -ContentType "application/json" -Headers $headers -Body $body -TimeoutSec 15 -UseBasicParsing
+    $resp = Invoke-WebRequest -Uri "https://mdi.ideidev.com/fixture/mcp" -Method Post -ContentType "application/json" -Headers $headers -Body $body -TimeoutSec 15 -UseBasicParsing
     if ($resp.StatusCode -ne 200) { throw "HTTP $($resp.StatusCode)" }
     Write-Host "Token validated against IA MDI."
 } catch {
-    throw "The IA MDI server rejected the token or is not reachable. Check Tailscale and the token, then try again. Detail: $($_.Exception.Message)"
+    throw "The IA MDI server rejected the token or is not reachable. Check your internet connection and the token, then try again. Detail: $($_.Exception.Message)"
 }
 
 Write-Host "Adding Mar de Impulsos marketplace..."

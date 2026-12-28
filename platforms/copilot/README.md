@@ -1,8 +1,8 @@
 # GitHub Copilot (VS Code / Copilot CLI)
 
-Soporte para el **Copilot harness** de VS Code y **GitHub Copilot CLI** local, que pueden alcanzar Tailscale y leer `IA_MDI_TOKEN`.
+Soporte para el **Copilot harness** de VS Code y **GitHub Copilot CLI** local, que pueden alcanzar `https://mdi.ideidev.com` y leer `IA_MDI_TOKEN`.
 
-No confundir con Microsoft 365 Copilot / Copilot cloud: esos servicios no ejecutan configuración local ni alcanzan el host privado de Tailscale.
+No confundir con Microsoft 365 Copilot / Copilot cloud: esos servicios no ejecutan configuración local ni leen `IA_MDI_TOKEN`.
 
 ## 1. Skills
 
