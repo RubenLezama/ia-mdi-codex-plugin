@@ -1,11 +1,11 @@
 # Qwen Code
 
-Qwen Code carga paquetes **Agent Plugins v1**. El paquete `plugins/ia-mdi-agent` aporta las skills; los conectores MCP se configuran en `~/.qwen/settings.json`, porque Qwen no expande variables de entorno dentro de `headers` en `settings.json`.
+Qwen Code carga paquetes **Agent Plugins v1**. El paquete `plugins/ia-mdi-qwen` aporta las skills; los conectores MCP se configuran en `~/.qwen/settings.json`, porque Qwen no expande variables de entorno dentro de `headers` en `settings.json`.
 
 ## 1. Instalar skills
 
 ```bash
-qwen extensions install $HOME/ia-mdi-codex-plugin/plugins/ia-mdi-agent
+qwen extensions install $HOME/ia-mdi-codex-plugin/plugins/ia-mdi-qwen
 ```
 
 ## 2. Configurar MCP

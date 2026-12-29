@@ -9,15 +9,15 @@ mkdir -p ~/.config/opencode/skills
 cp -R $HOME/ia-mdi-codex-plugin/plugins/ia-mdi/skills/* ~/.config/opencode/skills/
 ```
 
-También se puede añadir la ruta absoluta a `plugins/ia-mdi/skills` en el array `"skills"` de tu `opencode.json`.
+También se puede añadir la ruta absoluta a `plugins/ia-mdi-opencode/skills` en el array `"skills"` de tu `opencode.json`.
 
 ## 2. Configurar MCP
 
-Copia `platforms/opencode/opencode.json` a la config global `~/.config/opencode/opencode.json` o fusiónalo con tu configuración existente:
+Copia `plugins/ia-mdi-opencode/opencode.json` a la config global `~/.config/opencode/opencode.json` o fusiónalo con tu configuración existente:
 
 ```bash
 mkdir -p ~/.config/opencode
-cp $HOME/ia-mdi-codex-plugin/platforms/opencode/opencode.json ~/.config/opencode/opencode.json
+cp $HOME/ia-mdi-codex-plugin/plugins/ia-mdi-opencode/opencode.json ~/.config/opencode/opencode.json
 export IA_MDI_TOKEN="tu-token-personal"
 ```
 

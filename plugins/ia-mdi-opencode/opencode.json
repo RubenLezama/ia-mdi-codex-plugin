@@ -1,0 +1,77 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "mdi_fixture": {
+        "type": "remote",
+        "url": "https://mcp.ideidev.com/fixture/mcp",
+        "oauth": false,
+        "protocol": "legacy",
+        "codemode": false,
+        "headers": {
+          "Authorization": "Bearer {env:IA_MDI_TOKEN}"
+        }
+      },
+      "mdi_erp": {
+        "type": "remote",
+        "url": "https://mcp.ideidev.com/erp/mcp",
+        "oauth": false,
+        "protocol": "legacy",
+        "codemode": false,
+        "headers": {
+          "Authorization": "Bearer {env:IA_MDI_TOKEN}"
+        }
+      },
+      "mdi_google": {
+        "type": "remote",
+        "url": "https://mcp.ideidev.com/google/mcp",
+        "oauth": false,
+        "protocol": "legacy",
+        "codemode": false,
+        "headers": {
+          "Authorization": "Bearer {env:IA_MDI_TOKEN}"
+        }
+      },
+      "mdi_calendar": {
+        "type": "remote",
+        "url": "https://mcp.ideidev.com/calendar/mcp",
+        "oauth": false,
+        "protocol": "legacy",
+        "codemode": false,
+        "headers": {
+          "Authorization": "Bearer {env:IA_MDI_TOKEN}"
+        }
+      },
+      "mdi_mail": {
+        "type": "remote",
+        "url": "https://mcp.ideidev.com/mail/mcp",
+        "oauth": false,
+        "protocol": "legacy",
+        "codemode": false,
+        "headers": {
+          "Authorization": "Bearer {env:IA_MDI_TOKEN}"
+        }
+      },
+      "mdi_archivos": {
+        "type": "remote",
+        "url": "https://mcp.ideidev.com/files/mcp",
+        "oauth": false,
+        "protocol": "legacy",
+        "codemode": false,
+        "headers": {
+          "Authorization": "Bearer {env:IA_MDI_TOKEN}"
+        }
+      },
+      "mdi_navegador": {
+        "type": "remote",
+        "url": "https://mcp.ideidev.com/browser/mcp",
+        "oauth": false,
+        "protocol": "legacy",
+        "codemode": false,
+        "headers": {
+          "Authorization": "Bearer {env:IA_MDI_TOKEN}"
+        }
+      }
+    }
+  }
+}

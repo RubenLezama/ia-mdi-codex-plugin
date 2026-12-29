@@ -15,6 +15,12 @@ TARGETS = [
     ROOT / "plugins" / "ia-mdi-grok",
     ROOT / "plugins" / "ia-mdi-agent",
     ROOT / "plugins" / "ia-mdi-deepseek",
+    ROOT / "plugins" / "ia-mdi-qwen",
+    ROOT / "plugins" / "ia-mdi-copilot",
+    ROOT / "plugins" / "ia-mdi-perplexity",
+    ROOT / "plugins" / "ia-mdi-cursor",
+    ROOT / "plugins" / "ia-mdi-antigravity",
+    ROOT / "plugins" / "ia-mdi-opencode",
 ]
 
 for target in TARGETS:

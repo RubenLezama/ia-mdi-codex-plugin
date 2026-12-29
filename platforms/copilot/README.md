@@ -6,9 +6,9 @@ No confundir con Microsoft 365 Copilot / Copilot cloud: esos servicios no ejecut
 
 ## 1. Skills
 
-Instala el paquete Agent Plugins `plugins/ia-mdi-agent` como plugin local:
+Instala el paquete Agent Plugins `plugins/ia-mdi-copilot` como plugin local:
 
-- **VS Code**: **Chat: Open Customizations** → **Plugins** → añadir plugin desde carpeta local → seleccionar `$HOME/ia-mdi-codex-plugin/plugins/ia-mdi-agent`.
+- **VS Code**: **Chat: Open Customizations** → **Plugins** → añadir plugin desde carpeta local → seleccionar `$HOME/ia-mdi-codex-plugin/plugins/ia-mdi-copilot`.
 - **Copilot CLI**: usar el comando de instalación de plugins de Copilot CLI apuntando a esa carpeta local, o copiar las skills a `.github/skills/`.
 
 Contenido de skills: `ia-mdi`, `impulsoerp`, `google-workspace`, `calendario-correo`, `archivos-navegador`, `comprobar-ia-mdi`.

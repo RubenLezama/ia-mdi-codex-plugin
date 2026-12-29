@@ -1,0 +1,21 @@
+{
+  "name": "ia-mdi",
+  "description": "IA MDI para Grok Build: ImpulsoERP, Google Workspace, Calendar, correo, archivos y navegador.",
+  "version": "1.0.4",
+  "author": {
+    "name": "Mar de Impulsos"
+  },
+  "logo": "assets/marca.png",
+  "mcpServers": "./mcp.json",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "IA_MDI_TOKEN": {
+        "type": "string",
+        "title": "IA MDI token",
+        "description": "Token personal emitido por el administrador de IA MDI."
+      }
+    },
+    "required": ["IA_MDI_TOKEN"]
+  }
+}

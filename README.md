@@ -29,12 +29,14 @@ Los paquetes contienen manifiestos, skills y configuración MCP remota. No inclu
 | claude.ai / Claude Desktop | `plugins/ia-mdi-claude` como ZIP | Limitado: skills sí; MCP requiere endpoint público/OAuth | [platforms/claude](platforms/claude/README.md) |
 | Gemini CLI | `plugins/ia-mdi-gemini` | Sí (`mcp.ideidev.com`) | [platforms/gemini](platforms/gemini/README.md) |
 | Kimi Code CLI | `plugins/ia-mdi-kimi` | Sí (`mcp.ideidev.com`) | [platforms/kimi](platforms/kimi/README.md) |
-| Qwen Code | `plugins/ia-mdi-agent` + `platforms/qwen/settings.example.json` | Sí (`mcp.ideidev.com`) | [platforms/qwen](platforms/qwen/README.md) |
-| GitHub Copilot (VS Code / Copilot CLI) | `plugins/ia-mdi-agent` + `platforms/copilot/mcp-config.json` | Sí (`mcp.ideidev.com`) | [platforms/copilot](platforms/copilot/README.md) |
+| Qwen Code | `plugins/ia-mdi-qwen` + `platforms/qwen/settings.example.json` | Sí (`mcp.ideidev.com`) | [platforms/qwen](platforms/qwen/README.md) |
+| GitHub Copilot (VS Code / Copilot CLI) | `plugins/ia-mdi-copilot` + `platforms/copilot/mcp-config.json` | Sí (`mcp.ideidev.com`) | [platforms/copilot](platforms/copilot/README.md) |
 | Grok Build (Agents Window / TUI) | `plugins/ia-mdi-grok` + `platforms/grok/config.toml` | Sí (`mcp.ideidev.com`) | [platforms/grok](platforms/grok/README.md) |
-| Perplexity Computer | `plugins/ia-mdi-agent` + `platforms/perplexity/connectors.json` | Limitado: requiere endpoint público/túnel | [platforms/perplexity](platforms/perplexity/README.md) |
-| OpenCode | `platforms/opencode/opencode.json` + skills | Sí (`mcp.ideidev.com`) | [platforms/opencode](platforms/opencode/README.md) |
+| Perplexity Computer | `plugins/ia-mdi-perplexity` + `platforms/perplexity/connectors.json` | Limitado: requiere endpoint público/túnel | [platforms/perplexity](platforms/perplexity/README.md) |
+| OpenCode | `plugins/ia-mdi-opencode` | Sí (`mcp.ideidev.com`) | [platforms/opencode](platforms/opencode/README.md) |
 | DeepSeek Harness (dsh) | `plugins/ia-mdi-deepseek` (bundle + skills) | Sí (`mcp.ideidev.com`) | [platforms/deepseek](platforms/deepseek/README.md) |
+| Cursor | `plugins/ia-mdi-cursor` | Sí (`mcp.ideidev.com`) | [platforms/cursor](platforms/cursor/README.md) |
+| Antigravity | `plugins/ia-mdi-antigravity` | Sí (`mcp.ideidev.com`) | [platforms/antigravity](platforms/antigravity/README.md) |
 
 > Importante: los clientes locales (CLI, IDE, desktop) alcanzan `https://mcp.ideidev.com` por HTTPS sin VPN. Los conectores MCP de apps web/cloud (ChatGPT web, claude.ai, Perplexity Computer, Grok web/API) también alcanzan el endpoint público, aunque algunos proveedores exigen OAuth/SSO en lugar de una API key fija (`IA_MDI_TOKEN`).
 
@@ -200,6 +202,12 @@ plugins/ia-mdi-kimi/                    Plugin Kimi Code CLI (bearerTokenEnvVar)
 plugins/ia-mdi-grok/                    Plugin Grok Build (variables + mcp.json)
 plugins/ia-mdi-agent/                   Agent Plugins 1.0 (skills para Qwen/Copilot/Perplexity)
 plugins/ia-mdi-deepseek/                Extensión DeepSeek Harness (bundle + skills)
+plugins/ia-mdi-qwen/                    Extensión Qwen Code (Agent Plugins + skills)
+plugins/ia-mdi-copilot/                 Extensión GitHub Copilot (Agent Plugins + skills)
+plugins/ia-mdi-perplexity/              Extensión Perplexity Computer (Agent Plugins + skills)
+plugins/ia-mdi-cursor/                  Plugin Cursor (.cursor-plugin + MCP + skills)
+plugins/ia-mdi-antigravity/             Plugin nativo Antigravity (MCP + skills + reglas)
+plugins/ia-mdi-opencode/                Extensión OpenCode (opencode.json + skills)
 platforms/chatgpt/README.md             Guía ChatGPT
 platforms/claude/README.md              Guía Claude
 platforms/gemini/README.md              Guía Gemini CLI
@@ -210,6 +218,8 @@ platforms/grok/README.md                Guía Grok Build + config.toml
 platforms/perplexity/README.md          Guía Perplexity + connectors.json
 platforms/opencode/README.md            Guía OpenCode + opencode.json
 platforms/deepseek/README.md            Guía DeepSeek Harness (dsh)
+platforms/cursor/README.md              Guía Cursor
+platforms/antigravity/README.md         Guía Google Antigravity
 scripts/sync_plugin_skills.py           Sincroniza skills/assets desde plugins/ia-mdi
 scripts/install-codex.sh                Friendly Codex installer (Linux/macOS; supports --token-file)
 scripts/install-codex.ps1               Friendly Codex installer (Windows; supports -TokenFile)

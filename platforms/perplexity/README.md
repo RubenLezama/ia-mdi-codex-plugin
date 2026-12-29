@@ -1,17 +1,17 @@
 # Perplexity
 
-Perplexity Computer acepta plugins con formato Claude/Codex/Agent Plugins. El paquete `plugins/ia-mdi-agent` contiene las skills; los conectores MCP se añaden con autenticación **API Key** (bearer), porque Perplexity ignora servidores con cabeceras fijas o tokens en plugins.
+Perplexity Computer acepta plugins con formato Claude/Codex/Agent Plugins. El paquete `plugins/ia-mdi-perplexity` contiene las skills; los conectores MCP se añaden con autenticación **API Key** (bearer), porque Perplexity ignora servidores con cabeceras fijas o tokens en plugins.
 
 ## 1. Instalar skills
 
-Desde **Plugins → Add custom → Upload plugin or skill**, subir un ZIP de `plugins/ia-mdi-agent`:
+Desde **Plugins → Add custom → Upload plugin or skill**, subir un ZIP de `plugins/ia-mdi-perplexity`:
 
 ```bash
 cd $HOME/ia-mdi-codex-plugin/plugins
-zip -r /tmp/ia-mdi-agent.zip ia-mdi-agent
+zip -r /tmp/ia-mdi-perplexity.zip ia-mdi-perplexity
 ```
 
-También se puede importar la URL de la carpeta `plugins/ia-mdi-agent` desde **Import plugin from GitHub**.
+También se puede importar la URL de la carpeta `plugins/ia-mdi-perplexity` desde **Import plugin from GitHub**.
 
 ## 2. Añadir conectores MCP
 

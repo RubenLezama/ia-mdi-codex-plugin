@@ -12,7 +12,27 @@
       "source": "./plugins/ia-mdi-grok",
       "description": "IA MDI para Grok Build: ImpulsoERP, Google Workspace, Calendar, correo, archivos y navegador.",
       "category": "Productivity",
-      "tags": ["ia-mdi", "erp", "google-workspace", "calendar", "mail"]
+      "tags": [
+        "ia-mdi",
+        "erp",
+        "google-workspace",
+        "calendar",
+        "mail"
+      ]
+    },
+    {
+      "name": "ia-mdi-cursor",
+      "source": "./plugins/ia-mdi-cursor",
+      "description": "IA MDI para Cursor: ImpulsoERP, Google Workspace, Calendar, correo, archivos y navegador.",
+      "category": "Productivity",
+      "tags": [
+        "ia-mdi",
+        "cursor",
+        "erp",
+        "google-workspace",
+        "calendar",
+        "mail"
+      ]
     }
   ]
 }

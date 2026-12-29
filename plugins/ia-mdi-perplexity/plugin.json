@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ia-mdi",
+  "version": "1.0.4",
+  "description": "Extensión oficial IA MDI para Perplexity Computer: skills de ImpulsoERP, Google Workspace, Calendar, correo, archivos y navegador.",
+  "author": {
+    "name": "Mar de Impulsos"
+  },
+  "repository": "https://github.com/RubenLezama/ia-mdi-codex-plugin",
+  "keywords": ["ia-mdi", "perplexity", "erp", "google-workspace", "calendar", "mail"]
+}

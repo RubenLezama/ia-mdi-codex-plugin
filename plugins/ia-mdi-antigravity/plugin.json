@@ -1,0 +1,20 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "ia-mdi-antigravity",
+  "displayName": "IA MDI",
+  "version": "1.0.4",
+  "description": "Conecta ImpulsoERP, Google Workspace, Calendar, correo, archivos y navegador a Antigravity mediante MCP y skills de IA MDI.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Usa la skill comprobar-ia-mdi y llama a confirmar_fixture con sentinela-mdi.",
+    "Consulta los pedidos pendientes en ImpulsoERP.",
+    "Busca en el Manual Maestro la normativa vigente."
+  ],
+  "author": {
+    "name": "Mar de Impulsos",
+    "url": "https://github.com/RubenLezama/ia-mdi-codex-plugin"
+  },
+  "homepage": "https://github.com/RubenLezama/ia-mdi-codex-plugin/tree/main/plugins/ia-mdi-antigravity",
+  "repository": "https://github.com/RubenLezama/ia-mdi-codex-plugin",
+  "keywords": ["ia-mdi", "antigravity", "erp", "google-workspace", "calendar", "mail"]
+}
