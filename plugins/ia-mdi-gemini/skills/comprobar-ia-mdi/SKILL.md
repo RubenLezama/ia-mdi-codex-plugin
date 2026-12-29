@@ -11,5 +11,5 @@ Si la herramienta no está disponible, devuelve `unauthorized` o da un error de 
 
 - No reconstruyas el comprobante.
 - Indica que hay que comprobar la conexión a internet, que el endpoint `https://mcp.ideidev.com` responde, que la variable o configuración `IA_MDI_TOKEN` contiene el token personal y que el cliente se reinició después de configurarla.
-- Indica que el token personal se genera o revoca en Impulsos ERP → Trabajo → Tokens IA MDI.
+- Indica que el token personal se genera o revoca en Impulsos ERP → Trabajo → Extensiones IA MDI.
 - No pidas el token en el chat.

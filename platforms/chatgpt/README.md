@@ -4,7 +4,7 @@ ChatGPT and Codex share the plugin directory. The `plugins/ia-mdi` package and t
 
 ## Recommended user flow
 
-1. In Impulsos ERP open **Trabajo → Tokens IA MDI**, generate a personal token and download `ia-mdi-token.txt`.
+1. In Impulsos ERP open **Trabajo → Extensiones IA MDI**, generate a personal token and download `ia-mdi-token.txt`.
 2. Ask Codex:
 
    ```text

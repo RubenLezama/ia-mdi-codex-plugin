@@ -16,7 +16,7 @@ Los paquetes contienen manifiestos, skills y configuración MCP remota. No inclu
 
 1. Cliente compatible instalado (Codex/ChatGPT desktop, Claude Code, Gemini CLI, Kimi Code CLI, Qwen Code, GitHub Copilot local, Grok Build u OpenCode).
 2. Conexión a internet y un `IA_MDI_TOKEN` personal emitido desde el ERP (no hace falta Tailscale para Codex/ChatGPT escritorio).
-3. A personal `IA_MDI_TOKEN` generated in Impulsos ERP → **Trabajo → Tokens IA MDI** (or issued by an administrator).
+3. A personal `IA_MDI_TOKEN` generated in Impulsos ERP → **Trabajo → Extensiones IA MDI** (or issued by an administrator).
 4. Acceso al repositorio público de GitHub `RubenLezama/ia-mdi-codex-plugin` (o un checkout local).
 
 ## Matriz de plataformas
@@ -43,7 +43,7 @@ Los paquetes contienen manifiestos, skills y configuración MCP remota. No inclu
 
 Users no longer need SSH or manual configuration. The personal token is generated from the ERP:
 
-1. Open Impulsos ERP → **Trabajo → Tokens IA MDI** (`/ia/tokens_mdi.php`).
+1. Open Impulsos ERP → **Trabajo → Extensiones IA MDI** (`/ia/tokens_mdi.php`).
    - Authorized token managers can assign profiles to active employees and issue or revoke their tokens.
    - The full token is shown **once**. Copy it or download `ia-mdi-token.txt` and keep it private.
 2. In Codex, ask:
@@ -92,7 +92,7 @@ Call confirmar_fixture from mdi_fixture with valor sentinela-mdi and show me the
 
 ### Token lifecycle from the ERP
 
-- Generate, list and revoke tokens from **Impulsos ERP → Trabajo → Tokens IA MDI**.
+- Generate, list and revoke tokens from **Impulsos ERP → Trabajo → Extensiones IA MDI**.
 - Each issued token is stored on the IA MDI server only as a SHA-256 hash; the ERP never stores the plaintext token.
 - Revoking a token takes effect immediately for all AI clients using it.
 - The server keeps an internal support CLI for administrators; it is not needed for normal operation.
