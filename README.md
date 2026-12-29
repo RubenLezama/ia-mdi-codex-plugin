@@ -79,7 +79,10 @@ What the installer does:
 2. Reads the personal token from the downloaded token file (or asks for it at a hidden prompt when run interactively).
 3. Validates the token against `mdi_fixture` before storing it.
 4. Stores the token locally with `600` permissions and configures `IA_MDI_TOKEN` for the desktop app and shell.
-5. Reminds the user to delete the downloaded token file and restart ChatGPT/Codex.
+5. Verifies that all seven IA MDI MCP servers are enabled before reporting success.
+6. Reminds the user to delete the downloaded token file and restart ChatGPT/Codex.
+
+On Windows, the installer downloads the public marketplace as a ZIP and does not require Git. If any step fails or any `mdi_*` server is missing, it exits with an error instead of claiming success.
 
 After restarting the app, ask Codex:
 

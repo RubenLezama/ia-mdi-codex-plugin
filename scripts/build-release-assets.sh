@@ -13,10 +13,7 @@ mkdir -p "$OUT"
 cp "$ROOT/scripts/install-codex.sh" "$OUT/install-codex.sh"
 cp "$ROOT/scripts/install-codex.ps1" "$OUT/install-codex.ps1"
 chmod +x "$OUT/install-codex.sh"
-(
-  cd "$ROOT"
-  zip -qr "$OUT/ia-mdi-codex-plugin-${REF}.zip" . -x ".git/*" ".github/*" "dist/*"
-)
+git -C "$ROOT" archive --format=zip --output="$OUT/ia-mdi-codex-plugin-${REF}.zip" HEAD
 (
   cd "$OUT"
   sha256sum install-codex.sh install-codex.ps1 "ia-mdi-codex-plugin-${REF}.zip" > SHA256SUMS

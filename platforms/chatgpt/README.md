@@ -33,7 +33,7 @@ ChatGPT and Codex share the plugin directory. The `plugins/ia-mdi` package and t
    Call confirmar_fixture from mdi_fixture with valor sentinela-mdi and show me the receipt.
    ```
 
-The installer adds the marketplace, installs `ia-mdi@mar-de-impulsos`, validates the token against `mdi_fixture`, stores it with `600` permissions and sets `IA_MDI_TOKEN` for the desktop app and shell. It never prints the token.
+The installer adds the marketplace, installs `ia-mdi@mar-de-impulsos`, validates the token against `mdi_fixture`, stores it with `600` permissions and sets `IA_MDI_TOKEN` for the desktop app and shell. It then verifies that all seven `mdi_*` MCP servers are enabled before reporting success. On Windows it downloads the marketplace as a ZIP, so Git is not required. It never prints the token.
 
 ## Manual installation (developers)
 

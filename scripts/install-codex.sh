@@ -228,6 +228,15 @@ else
   fi
 fi
 
+echo "Verifying IA MDI MCP servers..."
+VERIFY_OUT="$("$CODEX" mcp list 2>&1 || true)"
+for name in mdi_archivos mdi_calendar mdi_erp mdi_fixture mdi_google mdi_mail mdi_navegador; do
+  if ! printf '%s\n' "$VERIFY_OUT" | grep -Eq "^[[:space:]]*${name}[[:space:]].*enabled"; then
+    fail "IA MDI plugin was installed but MCP server ${name} is not enabled. Restart Codex and run: codex mcp list"
+  fi
+done
+echo "Verified all 7 IA MDI MCP servers are enabled."
+
 echo
 echo "IA MDI installed in Codex."
 echo "Token stored in $CONFIG_DIR/token (permissions 600)."
