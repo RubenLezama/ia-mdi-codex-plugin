@@ -14,6 +14,7 @@ TARGETS = [
     ROOT / "plugins" / "ia-mdi-kimi",
     ROOT / "plugins" / "ia-mdi-grok",
     ROOT / "plugins" / "ia-mdi-agent",
+    ROOT / "plugins" / "ia-mdi-deepseek",
 ]
 
 for target in TARGETS:

@@ -1,0 +1,82 @@
+# IA MDI para DeepSeek Harness: skills + 7 servidores MCP remotos.
+# Requiere IA_MDI_TOKEN en el entorno donde arranca DeepSeek Harness.
+- insert:
+    - id: ia-mdi-deepseek
+      name: ia-mdi-deepseek
+
+    - id: mcp-mdi-fixture
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: mdi_fixture
+        transport: streamable-http
+        url: https://mcp.ideidev.com/fixture/mcp
+        headers:
+          Authorization: !!js '`Bearer ${process.env.IA_MDI_TOKEN}`'
+        startupTimeoutMs: 15000
+        toolCallTimeoutMs: 20000
+
+    - id: mcp-mdi-erp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: mdi_erp
+        transport: streamable-http
+        url: https://mcp.ideidev.com/erp/mcp
+        headers:
+          Authorization: !!js '`Bearer ${process.env.IA_MDI_TOKEN}`'
+        startupTimeoutMs: 15000
+        toolCallTimeoutMs: 55000
+
+    - id: mcp-mdi-google
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: mdi_google
+        transport: streamable-http
+        url: https://mcp.ideidev.com/google/mcp
+        headers:
+          Authorization: !!js '`Bearer ${process.env.IA_MDI_TOKEN}`'
+        startupTimeoutMs: 15000
+        toolCallTimeoutMs: 65000
+
+    - id: mcp-mdi-calendar
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: mdi_calendar
+        transport: streamable-http
+        url: https://mcp.ideidev.com/calendar/mcp
+        headers:
+          Authorization: !!js '`Bearer ${process.env.IA_MDI_TOKEN}`'
+        startupTimeoutMs: 15000
+        toolCallTimeoutMs: 180000
+
+    - id: mcp-mdi-mail
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: mdi_mail
+        transport: streamable-http
+        url: https://mcp.ideidev.com/mail/mcp
+        headers:
+          Authorization: !!js '`Bearer ${process.env.IA_MDI_TOKEN}`'
+        startupTimeoutMs: 15000
+        toolCallTimeoutMs: 95000
+
+    - id: mcp-mdi-archivos
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: mdi_archivos
+        transport: streamable-http
+        url: https://mcp.ideidev.com/files/mcp
+        headers:
+          Authorization: !!js '`Bearer ${process.env.IA_MDI_TOKEN}`'
+        startupTimeoutMs: 15000
+        toolCallTimeoutMs: 95000
+
+    - id: mcp-mdi-navegador
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: mdi_navegador
+        transport: streamable-http
+        url: https://mcp.ideidev.com/browser/mcp
+        headers:
+          Authorization: !!js '`Bearer ${process.env.IA_MDI_TOKEN}`'
+        startupTimeoutMs: 15000
+        toolCallTimeoutMs: 80000

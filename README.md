@@ -34,6 +34,7 @@ Los paquetes contienen manifiestos, skills y configuración MCP remota. No inclu
 | Grok Build (Agents Window / TUI) | `plugins/ia-mdi-grok` + `platforms/grok/config.toml` | Sí (`mcp.ideidev.com`) | [platforms/grok](platforms/grok/README.md) |
 | Perplexity Computer | `plugins/ia-mdi-agent` + `platforms/perplexity/connectors.json` | Limitado: requiere endpoint público/túnel | [platforms/perplexity](platforms/perplexity/README.md) |
 | OpenCode | `platforms/opencode/opencode.json` + skills | Sí (`mcp.ideidev.com`) | [platforms/opencode](platforms/opencode/README.md) |
+| DeepSeek Harness (dsh) | `plugins/ia-mdi-deepseek` (bundle + skills) | Sí (`mcp.ideidev.com`) | [platforms/deepseek](platforms/deepseek/README.md) |
 
 > Importante: los clientes locales (CLI, IDE, desktop) alcanzan `https://mcp.ideidev.com` por HTTPS sin VPN. Los conectores MCP de apps web/cloud (ChatGPT web, claude.ai, Perplexity Computer, Grok web/API) también alcanzan el endpoint público, aunque algunos proveedores exigen OAuth/SSO en lugar de una API key fija (`IA_MDI_TOKEN`).
 
@@ -198,6 +199,7 @@ plugins/ia-mdi-gemini/                  Extensión Gemini CLI (settings IA_MDI_T
 plugins/ia-mdi-kimi/                    Plugin Kimi Code CLI (bearerTokenEnvVar)
 plugins/ia-mdi-grok/                    Plugin Grok Build (variables + mcp.json)
 plugins/ia-mdi-agent/                   Agent Plugins 1.0 (skills para Qwen/Copilot/Perplexity)
+plugins/ia-mdi-deepseek/                Extensión DeepSeek Harness (bundle + skills)
 platforms/chatgpt/README.md             Guía ChatGPT
 platforms/claude/README.md              Guía Claude
 platforms/gemini/README.md              Guía Gemini CLI
@@ -207,6 +209,7 @@ platforms/copilot/README.md             Guía GitHub Copilot + mcp-config.json
 platforms/grok/README.md                Guía Grok Build + config.toml
 platforms/perplexity/README.md          Guía Perplexity + connectors.json
 platforms/opencode/README.md            Guía OpenCode + opencode.json
+platforms/deepseek/README.md            Guía DeepSeek Harness (dsh)
 scripts/sync_plugin_skills.py           Sincroniza skills/assets desde plugins/ia-mdi
 scripts/install-codex.sh                Friendly Codex installer (Linux/macOS; supports --token-file)
 scripts/install-codex.ps1               Friendly Codex installer (Windows; supports -TokenFile)

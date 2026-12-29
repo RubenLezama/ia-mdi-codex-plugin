@@ -1,0 +1,33 @@
+{
+  "name": "ia-mdi-deepseek",
+  "version": "1.0.4",
+  "description": "Extensión oficial IA MDI para DeepSeek Harness: ImpulsoERP, Google Workspace, Calendar, correo, archivos y navegador mediante los 7 servidores MCP remotos.",
+  "author": {
+    "name": "Mar de Impulsos",
+    "url": "https://github.com/RubenLezama/ia-mdi-codex-plugin"
+  },
+  "homepage": "https://github.com/RubenLezama/ia-mdi-codex-plugin/tree/main/plugins/ia-mdi-deepseek",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RubenLezama/ia-mdi-codex-plugin.git",
+    "directory": "plugins/ia-mdi-deepseek"
+  },
+  "keywords": ["ia-mdi", "deepseek", "dsh", "erp", "google-workspace", "calendar", "mail"],
+  "type": "module",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "README.md",
+    "skills",
+    "assets"
+  ],
+  "engines": {
+    "dsh": ">=0.2.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
